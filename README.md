@@ -1,1 +1,55 @@
-# lostech.com
+# 致佑源 / LOSTECH 官网
+
+南京致佑源科技有限公司公开网站。静态 HTML / CSS / JS，无服务器与数据库，可托管于 Cloudflare Pages 或 GitHub Pages。
+
+## 输出目录
+
+- **发布目录（output directory）：`site/`**
+- 站点已生成在 `site/` 中，托管时直接发布该目录即可，无需安装依赖。
+- 如修改 `scripts/build.py` 中的文案或结构，在仓库根目录执行：
+
+```bash
+python3 scripts/build.py
+```
+
+构建结果仍写入 `site/`。
+
+## 本地预览
+
+```bash
+python3 -m http.server 8080 --directory site
+```
+
+浏览器打开 `http://127.0.0.1:8080/`（中文）或 `http://127.0.0.1:8080/en/`（英文）。
+
+## Cloudflare Pages
+
+- Framework preset: None
+- Build command: 留空，或 `python3 scripts/build.py`
+- Build output directory: `site`
+
+## GitHub Pages
+
+将 Pages 的发布来源设为 `site/` 目录。若使用 GitHub Actions，上传 `site/` 作为静态产物。
+
+也可在本地预览后，把 `site/` 作为唯一对外目录。
+
+## 页面
+
+| 中文 | English |
+| --- | --- |
+| `/index.html` 首页 | `/en/index.html` |
+| `/about.html` 公司介绍 | `/en/about.html` |
+| `/products.html` 产品 | `/en/products.html` |
+| `/software.html` 软件服务 | `/en/software.html` |
+| `/contact.html` 联系我们 | `/en/contact.html` |
+
+主语言为中文。页眉可切换中英文。
+
+## 高压压缩机控制器电压口径
+
+公司介绍材料写作 `350V, 800V`。页面默认文字与 `site/js/config.js` 中的 `hvRatedVoltage` 使用同一写法。若日后统一口径，同时改这两处后重新发布即可。
+
+## 品牌
+
+浅色背景使用浅色主标 `site/assets/img/logo-light.svg`。浅底强调色为 `#0284C7`，主色为 `#0F172A`。字体为 Noto Sans CJK SC，并回退到 PingFang SC / Microsoft YaHei。标志文件按定稿原样使用，未改图形。
