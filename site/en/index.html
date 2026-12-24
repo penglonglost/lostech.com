@@ -46,28 +46,40 @@
     <section class="hero-carousel" data-carousel aria-roledescription="carousel" aria-label="About LOSTECH">
       <div class="hero-track">
         <article class="hero-slide is-active" data-slide>
-          <img src="../assets/img/hero-01-company.jpg" width="1920" height="900" alt="Illustration of an e-compressor and controller">
+          <picture>
+            <source media="(max-width: 900px)" srcset="../assets/img/hero-01-company-m.jpg" width="1080" height="1440">
+            <img src="../assets/img/hero-01-company.jpg" width="1920" height="900" alt="Illustration of an e-compressor and controller">
+          </picture>
           <div class="hero-copy">
             <h1>Motor controllers and automotive software</h1>
             <a class="btn btn-primary" href="about.html">About us</a>
           </div>
         </article>
         <article class="hero-slide" data-slide aria-hidden="true">
-          <img src="../assets/img/hero-02-hv.jpg" width="1920" height="900" alt="Illustration of a high-voltage compressor controller">
+          <picture>
+            <source media="(max-width: 900px)" srcset="../assets/img/hero-02-hv-m.jpg" width="1080" height="1440">
+            <img src="../assets/img/hero-02-hv.jpg" width="1920" height="900" alt="Illustration of a high-voltage compressor controller">
+          </picture>
           <div class="hero-copy">
             <h2>High-voltage compressor controllers</h2>
             <a class="btn btn-primary" href="products.html#compressor">View products</a>
           </div>
         </article>
         <article class="hero-slide" data-slide aria-hidden="true">
-          <img src="../assets/img/hero-03-lv.jpg" width="1920" height="900" alt="Illustration of a low-voltage controller">
+          <picture>
+            <source media="(max-width: 900px)" srcset="../assets/img/hero-03-lv-m.jpg" width="1080" height="1440">
+            <img src="../assets/img/hero-03-lv.jpg" width="1920" height="900" alt="Illustration of a low-voltage controller">
+          </picture>
           <div class="hero-copy">
             <h2>Low-voltage dual-motor drive</h2>
             <a class="btn btn-primary" href="products.html#epump">View products</a>
           </div>
         </article>
         <article class="hero-slide" data-slide aria-hidden="true">
-          <img src="../assets/img/hero-04-software.jpg" width="1920" height="900" alt="Illustration for automotive software services">
+          <picture>
+            <source media="(max-width: 900px)" srcset="../assets/img/hero-04-software-m.jpg" width="1080" height="1440">
+            <img src="../assets/img/hero-04-software.jpg" width="1920" height="900" alt="Illustration for automotive software services">
+          </picture>
           <div class="hero-copy">
             <h2>Custom software and AUTOSAR basic software</h2>
             <a class="btn btn-primary" href="products.html#software">View software</a>
@@ -95,38 +107,37 @@
       <div class="wrap">
         <div class="section-head">
           <h2>Product videos</h2>
-          <p>Portrait videos will be added after the covers are confirmed. Playback starts only after a visitor clicks the cover.</p>
         </div>
         <div class="video-grid">
           <article class="video-card">
             <div class="video-frame">
               <button type="button" class="video-cover" data-video-play aria-label="Play High-voltage compressor controller">
-                <span class="video-placeholder">Cover pending</span>
+                <img src="../assets/img/video-hv-poster.png" width="1080" height="1920" alt="Cover of the high-voltage compressor controller video">
                 <span class="video-play">Play</span>
               </button>
-              <video playsinline preload="none" controls hidden data-video></video>
+              <video playsinline preload="none" controls hidden data-video data-src="../assets/video/video-hv.mp4" poster="../assets/img/video-hv-poster.png"></video>
             </div>
             <h3>High-voltage compressor controller</h3>
           </article>
           <article class="video-card">
             <div class="video-frame">
               <button type="button" class="video-cover" data-video-play aria-label="Play Low-voltage dual-motor drive">
-                <span class="video-placeholder">Cover pending</span>
+                <img src="../assets/img/video-lv-poster.png" width="1080" height="1920" alt="Cover of the low-voltage dual-motor drive video">
                 <span class="video-play">Play</span>
               </button>
-              <video playsinline preload="none" controls hidden data-video></video>
+              <video playsinline preload="none" controls hidden data-video data-src="../assets/video/video-lv.mp4" poster="../assets/img/video-lv-poster.png"></video>
             </div>
             <h3>Low-voltage dual-motor drive</h3>
           </article>
           <article class="video-card">
             <div class="video-frame">
-              <button type="button" class="video-cover" data-video-play aria-label="Play Motor control">
-                <span class="video-placeholder">Cover pending</span>
+              <button type="button" class="video-cover" data-video-play aria-label="Play Brushless motor control">
+                <img src="../assets/img/video-motor-poster.png" width="1080" height="1920" alt="Cover of the brushless motor control video">
                 <span class="video-play">Play</span>
               </button>
-              <video playsinline preload="none" controls hidden data-video></video>
+              <video playsinline preload="none" controls hidden data-video data-src="../assets/video/video-motor.mp4" poster="../assets/img/video-motor-poster.png"></video>
             </div>
-            <h3>Motor control</h3>
+            <h3>Brushless motor control</h3>
           </article>
         </div>
       </div>

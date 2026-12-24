@@ -256,11 +256,10 @@ def home(lang: str) -> str:
         intro = "南京致佑源科技有限公司位于南京市江宁区，成立于 2020 年。公司提供电动压缩机与电动泵电机控制器，以及软件定制开发与 AUTOSAR 基础软件服务。"
         intro_link = "阅读公司简介"
         video_title = "产品视频"
-        video_note = "竖版视频将在封面确认后上线。点击封面后播放，不会自动播放。"
         videos = [
-            ("高压压缩机控制器", "封面待更新"),
-            ("低压双电机驱动", "封面待更新"),
-            ("电机控制", "封面待更新"),
+            ("高压压缩机控制器", "video-hv.mp4", "video-hv-poster.png", "高压压缩机控制器视频封面"),
+            ("低压双电机驱动", "video-lv.mp4", "video-lv-poster.png", "低压双电机驱动视频封面"),
+            ("无刷电机控制", "video-motor.mp4", "video-motor-poster.png", "无刷电机控制视频封面"),
         ]
         play = "播放"
         cards_title = "产品与服务"
@@ -287,11 +286,10 @@ def home(lang: str) -> str:
         intro = "Nanjing LOSTECH Technology Co., Ltd. is based in Jiangning District, Nanjing, and was founded in 2020. The company supplies motor controllers for e-compressors and e-pumps, plus custom software development and AUTOSAR basic software services."
         intro_link = "Read the company profile"
         video_title = "Product videos"
-        video_note = "Portrait videos will be added after the covers are confirmed. Playback starts only after a visitor clicks the cover."
         videos = [
-            ("High-voltage compressor controller", "Cover pending"),
-            ("Low-voltage dual-motor drive", "Cover pending"),
-            ("Motor control", "Cover pending"),
+            ("High-voltage compressor controller", "video-hv.mp4", "video-hv-poster.png", "Cover of the high-voltage compressor controller video"),
+            ("Low-voltage dual-motor drive", "video-lv.mp4", "video-lv-poster.png", "Cover of the low-voltage dual-motor drive video"),
+            ("Brushless motor control", "video-motor.mp4", "video-motor-poster.png", "Cover of the brushless motor control video"),
         ]
         play = "Play"
         cards_title = "Products and services"
@@ -313,8 +311,12 @@ def home(lang: str) -> str:
         current = " is-active" if i == 0 else ""
         hidden = "" if i == 0 else ' aria-hidden="true"'
         heading = "h1" if i == 0 else "h2"
+        mobile = img.replace(".jpg", "-m.jpg")
         slide_html.append(f"""        <article class="hero-slide{current}" data-slide{hidden}>
-          <img src="{p}assets/img/{img}" width="1920" height="900" alt="{alt}">
+          <picture>
+            <source media="(max-width: 900px)" srcset="{p}assets/img/{mobile}" width="1080" height="1440">
+            <img src="{p}assets/img/{img}" width="1920" height="900" alt="{alt}">
+          </picture>
           <div class="hero-copy">
             <{heading}>{headline}</{heading}>
             <a class="btn btn-primary" href="{href}">{label}</a>
@@ -323,14 +325,14 @@ def home(lang: str) -> str:
         dots.append(f'<button type="button" class="hero-dot{" is-active" if i == 0 else ""}" data-slide-to="{i}" aria-label="{i + 1}"></button>')
 
     video_html = []
-    for title, pending in videos:
+    for title, video_name, poster_name, poster_alt in videos:
         video_html.append(f"""          <article class="video-card">
             <div class="video-frame">
               <button type="button" class="video-cover" data-video-play aria-label="{play} {title}">
-                <span class="video-placeholder">{pending}</span>
+                <img src="{p}assets/img/{poster_name}" width="1080" height="1920" alt="{poster_alt}">
                 <span class="video-play">{play}</span>
               </button>
-              <video playsinline preload="none" controls hidden data-video></video>
+              <video playsinline preload="none" controls hidden data-video data-src="{p}assets/video/{video_name}" poster="{p}assets/img/{poster_name}"></video>
             </div>
             <h3>{title}</h3>
           </article>""")
@@ -370,7 +372,6 @@ def home(lang: str) -> str:
       <div class="wrap">
         <div class="section-head">
           <h2>{video_title}</h2>
-          <p>{video_note}</p>
         </div>
         <div class="video-grid">
 {chr(10).join(video_html)}
@@ -1075,13 +1076,26 @@ def copy_assets() -> None:
         "hero-02-hv.jpg",
         "hero-03-lv.jpg",
         "hero-04-software.jpg",
+        "hero-01-company-m.jpg",
+        "hero-02-hv-m.jpg",
+        "hero-03-lv-m.jpg",
+        "hero-04-software-m.jpg",
         "card-hv.jpg",
         "card-lv.jpg",
         "card-software.jpg",
+        "video-hv-poster.png",
+        "video-lv-poster.png",
+        "video-motor-poster.png",
     ]:
         src = ASSET_SRC / "img" / name
         if src.exists():
             shutil.copy2(src, dest_img / name)
+    dest_video = SITE / "assets" / "video"
+    dest_video.mkdir(parents=True, exist_ok=True)
+    for name in ["video-hv.mp4", "video-lv.mp4", "video-motor.mp4"]:
+        src = ASSET_SRC / "video" / name
+        if src.exists():
+            shutil.copy2(src, dest_video / name)
     for src in (ASSET_SRC / "fonts").glob("*.woff2"):
         shutil.copy2(src, dest_fonts / src.name)
 

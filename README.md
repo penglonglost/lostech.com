@@ -65,12 +65,14 @@ python3 -m http.server 8080 --directory site
 
 ## 首页素材
 
-首页轮播与卡片图片位于 `assets/img/`，构建时复制到 `site/assets/img/`。当前文件为临时横版素材，替换时保持文件名：
+首页轮播、卡片、视频封面位于 `assets/img/`，视频位于 `assets/video/`，构建时复制到 `site/assets/`。
 
-- `hero-01-company.jpg`、`hero-02-hv.jpg`、`hero-03-lv.jpg`、`hero-04-software.jpg`（1920×900）
-- `card-hv.jpg`、`card-lv.jpg`、`card-software.jpg`（1200×800）
+- 横版轮播：`hero-01-company.jpg`、`hero-02-hv.jpg`、`hero-03-lv.jpg`、`hero-04-software.jpg`（1920×900）
+- 手机竖版轮播：`hero-01-company-m.jpg`、`hero-02-hv-m.jpg`、`hero-03-lv-m.jpg`、`hero-04-software-m.jpg`（1080×1440）。窄屏通过 `<picture>` 使用这些竖版图。
+- 产品卡片：`card-hv.jpg`、`card-lv.jpg`、`card-software.jpg`（1200×800）
+- 视频与封面：`video-hv.mp4` / `video-hv-poster.png`，`video-lv.mp4` / `video-lv-poster.png`，`video-motor.mp4` / `video-motor-poster.png`
 
-产品视频区按 9:16 竖版预留。确认后的视频放到页面中的 `<video data-src="...">`，封面使用不含旧电压口径和电流数字的竖版海报。视频不会自动播放。
+标题和按钮仍由网页叠加。点击封面后播放，视频不会自动播放。
 
 营销制作说明见 `docs/homepage-asset-brief.md`，该文件不进入 `site/`。
 
