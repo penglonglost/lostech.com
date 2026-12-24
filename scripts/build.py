@@ -243,166 +243,163 @@ def contact_dl(lang: str) -> str:
 
 def home(lang: str) -> str:
     t = COPY[lang]
+    p = prefix(lang)
     if lang == "zh":
-        body = f"""    <section class="hero">
-      <div class="wrap hero-grid">
-        <div>
-          <p class="eyebrow">南京 · 江宁</p>
-          <h1>电机控制器与汽车电子软件</h1>
-          <p class="lead">南京致佑源科技有限公司面向电动压缩机、电动泵提供电机控制器，并提供软件定制开发与 AUTOSAR 基础软件 / MCAL 开发服务。</p>
-          <div class="btn-row">
-            <a class="btn btn-primary" href="products.html">查看产品</a>
-            <a class="btn btn-secondary" href="about.html">关于我们</a>
-          </div>
-        </div>
-        <div class="hero-logo">
-          <img src="assets/img/logo-light.svg" width="280" height="280" alt="致佑源 LOSTECH 标志">
-        </div>
-      </div>
-    </section>
-    <section class="section">
-      <div class="wrap grid-2">
-        <div class="prose">
-          <p class="eyebrow">公司简介</p>
-          <h2>关于致佑源</h2>
-          <p>公司位于南京市江宁区，成立于 2020 年。主营业务包括电机控制器与软件服务。电机控制器覆盖电动压缩机控制器与电动泵控制器；软件服务包括软件定制开发与 AUTOSAR 基础软件开发。</p>
-          <p><a href="about.html">阅读公司简介</a></p>
-        </div>
-        <article class="card">
-          <p class="kicker">成立时间</p>
-          <h3>2020 年</h3>
-          <p>公司位于六朝古都南京市江宁区。</p>
-        </article>
-      </div>
-    </section>
-    <section class="section section-alt">
-      <div class="wrap">
-        <div class="section-head">
-          <h2>产品与服务</h2>
-          <p>按产品线与应用进入对应内容。</p>
-        </div>
-        <div class="grid-2">
-          <article class="card">
-            <p class="kicker">产品线</p>
-            <h3>低压电动泵 / BLDC 控制器</h3>
-            <p>适用于低压大功率无感 BLDC 电机，可同时驱动 2 个无感 BLDC 电机。</p>
-            <p><a href="products.html#epump">查看型号参数</a></p>
-          </article>
-          <article class="card">
-            <p class="kicker">产品线</p>
-            <h3>低压 PMSM 控制器</h3>
-            <p>覆盖低压小功率无感 PMSM，以及低压中功率有感 PMSM 控制器。</p>
-            <p><a href="products.html#pmsm">查看型号参数</a></p>
-          </article>
-          <article class="card">
-            <p class="kicker">产品线</p>
-            <h3>高压压缩机控制器</h3>
-            <p>高压大功率无感 PMSM 电机控制。额定工作电压 {hv_voltage(lang)}。</p>
-            <p><a href="products.html#compressor">查看型号参数</a></p>
-          </article>
-          <article class="card">
-            <p class="kicker">软件服务</p>
-            <h3>定制开发与 AUTOSAR 基础软件</h3>
-            <p>软件定制开发，以及 AUTOSAR 基础软件 / MCAL 开发。案例按应用描述。</p>
-            <p><a href="products.html#software">查看软件服务</a></p>
-          </article>
-        </div>
-      </div>
-    </section>
-{culture_teaser(lang)}
-    <section class="section{" section-alt" if PUBLISH_CULTURE else ""}">
-      <div class="wrap contact-grid">
-        <article class="contact-card">
-          <p class="eyebrow">联系我们</p>
-          <h2>地址与联系方式</h2>
-{contact_dl(lang)}
-        </article>
-        <article class="contact-card">
-          <h2>业务沟通</h2>
-          <p>如需了解电机控制器型号参数，或软件定制开发、AUTOSAR 基础软件 / MCAL 开发，请通过邮箱或电话联系。</p>
-          <p><a class="btn btn-primary" href="contact.html">前往联系页</a></p>
-        </article>
-      </div>
-    </section>"""
-        return layout(lang, "index.html", t["home_title"], t["home_desc"], body)
+        slides = [
+            ("hero-01-company.jpg", "专注电机控制器与汽车软件服务", "about.html", "关于我们", "电动压缩机与控制器示意图"),
+            ("hero-02-hv.jpg", "高压压缩机控制器", "products.html#compressor", "查看产品", "高压压缩机控制器示意图"),
+            ("hero-03-lv.jpg", "低压双电机驱动", "products.html#epump", "查看产品", "低压控制器示意图"),
+            ("hero-04-software.jpg", "软件定制开发与 AUTOSAR 基础软件", "products.html#software", "查看软件服务", "汽车电子软件服务示意图"),
+        ]
+        intro_eyebrow = "公司简介"
+        intro_title = "关于致佑源"
+        intro = "南京致佑源科技有限公司位于南京市江宁区，成立于 2020 年。公司提供电动压缩机与电动泵电机控制器，以及软件定制开发与 AUTOSAR 基础软件服务。"
+        intro_link = "阅读公司简介"
+        video_title = "产品视频"
+        video_note = "竖版视频将在封面确认后上线。点击封面后播放，不会自动播放。"
+        videos = [
+            ("高压压缩机控制器", "封面待更新"),
+            ("低压双电机驱动", "封面待更新"),
+            ("电机控制", "封面待更新"),
+        ]
+        play = "播放"
+        cards_title = "产品与服务"
+        cards = [
+            ("card-hv.jpg", "高压压缩机控制器", "products.html#compressor", "查看产品", "高压压缩机与控制器示意图"),
+            ("card-lv.jpg", "低压电动泵与电机控制器", "products.html#epump", "查看产品", "低压控制器示意图"),
+            ("card-software.jpg", "软件定制开发与 AUTOSAR 基础软件", "products.html#software", "查看软件服务", "软件服务示意图"),
+        ]
+        contact_title = "联系我们"
+        contact_more = "前往联系页"
+        pause = "暂停轮播"
+        play_carousel = "继续轮播"
+        prev = "上一张"
+        next_ = "下一张"
+    else:
+        slides = [
+            ("hero-01-company.jpg", "Motor controllers and automotive software", "about.html", "About us", "Illustration of an e-compressor and controller"),
+            ("hero-02-hv.jpg", "High-voltage compressor controllers", "products.html#compressor", "View products", "Illustration of a high-voltage compressor controller"),
+            ("hero-03-lv.jpg", "Low-voltage dual-motor drive", "products.html#epump", "View products", "Illustration of a low-voltage controller"),
+            ("hero-04-software.jpg", "Custom software and AUTOSAR basic software", "products.html#software", "View software", "Illustration for automotive software services"),
+        ]
+        intro_eyebrow = "Company profile"
+        intro_title = "About LOSTECH"
+        intro = "Nanjing LOSTECH Technology Co., Ltd. is based in Jiangning District, Nanjing, and was founded in 2020. The company supplies motor controllers for e-compressors and e-pumps, plus custom software development and AUTOSAR basic software services."
+        intro_link = "Read the company profile"
+        video_title = "Product videos"
+        video_note = "Portrait videos will be added after the covers are confirmed. Playback starts only after a visitor clicks the cover."
+        videos = [
+            ("High-voltage compressor controller", "Cover pending"),
+            ("Low-voltage dual-motor drive", "Cover pending"),
+            ("Motor control", "Cover pending"),
+        ]
+        play = "Play"
+        cards_title = "Products and services"
+        cards = [
+            ("card-hv.jpg", "High-voltage compressor controllers", "products.html#compressor", "View products", "Illustration of a high-voltage compressor and controller"),
+            ("card-lv.jpg", "Low-voltage e-pump and motor controllers", "products.html#epump", "View products", "Illustration of a low-voltage controller"),
+            ("card-software.jpg", "Custom software and AUTOSAR basic software", "products.html#software", "View software", "Illustration for software services"),
+        ]
+        contact_title = "Contact"
+        contact_more = "Go to contact"
+        pause = "Pause carousel"
+        play_carousel = "Play carousel"
+        prev = "Previous slide"
+        next_ = "Next slide"
 
-    body = f"""    <section class="hero">
-      <div class="wrap hero-grid">
-        <div>
-          <p class="eyebrow">Nanjing · Jiangning</p>
-          <h1>Motor controllers and automotive software</h1>
-          <p class="lead">Nanjing LOSTECH Technology Co., Ltd. supplies motor controllers for e-compressors and e-pumps, and provides custom software development plus AUTOSAR basic software / MCAL development.</p>
-          <div class="btn-row">
-            <a class="btn btn-primary" href="products.html">View products</a>
-            <a class="btn btn-secondary" href="about.html">About us</a>
+    slide_html = []
+    dots = []
+    for i, (img, headline, href, label, alt) in enumerate(slides):
+        current = " is-active" if i == 0 else ""
+        hidden = "" if i == 0 else ' aria-hidden="true"'
+        heading = "h1" if i == 0 else "h2"
+        slide_html.append(f"""        <article class="hero-slide{current}" data-slide{hidden}>
+          <img src="{p}assets/img/{img}" width="1920" height="900" alt="{alt}">
+          <div class="hero-copy">
+            <{heading}>{headline}</{heading}>
+            <a class="btn btn-primary" href="{href}">{label}</a>
           </div>
+        </article>""")
+        dots.append(f'<button type="button" class="hero-dot{" is-active" if i == 0 else ""}" data-slide-to="{i}" aria-label="{i + 1}"></button>')
+
+    video_html = []
+    for title, pending in videos:
+        video_html.append(f"""          <article class="video-card">
+            <div class="video-frame">
+              <button type="button" class="video-cover" data-video-play aria-label="{play} {title}">
+                <span class="video-placeholder">{pending}</span>
+                <span class="video-play">{play}</span>
+              </button>
+              <video playsinline preload="none" controls hidden data-video></video>
+            </div>
+            <h3>{title}</h3>
+          </article>""")
+
+    card_html = []
+    for img, title, href, label, alt in cards:
+        card_html.append(f"""          <a class="image-card" href="{href}">
+            <img src="{p}assets/img/{img}" width="1200" height="800" alt="{alt}">
+            <span class="image-card-body">
+              <strong>{title}</strong>
+              <span>{label}</span>
+            </span>
+          </a>""")
+
+    body = f"""    <section class="hero-carousel" data-carousel aria-roledescription="carousel" aria-label="{intro_title}">
+      <div class="hero-track">
+{chr(10).join(slide_html)}
+      </div>
+      <div class="hero-controls">
+        <button type="button" class="hero-nav" data-slide-prev aria-label="{prev}">‹</button>
+        <div class="hero-dots" data-slide-dots>
+          {"".join(dots)}
         </div>
-        <div class="hero-logo">
-          <img src="../assets/img/logo-light.svg" width="280" height="280" alt="LOSTECH logo">
-        </div>
+        <button type="button" class="hero-nav" data-slide-next aria-label="{next_}">›</button>
+        <button type="button" class="hero-pause" data-slide-pause aria-pressed="false" data-label-pause="{pause}" data-label-play="{play_carousel}">{pause}</button>
       </div>
     </section>
     <section class="section">
-      <div class="wrap grid-2">
-        <div class="prose">
-          <p class="eyebrow">Company profile</p>
-          <h2>About LOSTECH</h2>
-          <p>The company is located in Jiangning District, Nanjing, and was founded in 2020. Its business covers motor controllers and software services. Motor controllers include e-compressor controllers and e-pump controllers. Software services include custom software development and AUTOSAR basic software development.</p>
-          <p><a href="about.html">Read the company profile</a></p>
-        </div>
-        <article class="card">
-          <p class="kicker">Founded</p>
-          <h3>2020</h3>
-          <p>Based in Jiangning District, Nanjing.</p>
-        </article>
+      <div class="wrap home-intro">
+        <p class="eyebrow">{intro_eyebrow}</p>
+        <h2>{intro_title}</h2>
+        <p>{intro}</p>
+        <p><a href="about.html">{intro_link}</a></p>
       </div>
     </section>
     <section class="section section-alt">
       <div class="wrap">
         <div class="section-head">
-          <h2>Products and services</h2>
-          <p>Enter by product line and application.</p>
+          <h2>{video_title}</h2>
+          <p>{video_note}</p>
         </div>
-        <div class="grid-2">
-          <article class="card">
-            <p class="kicker">Product line</p>
-            <h3>Low-voltage e-pump / BLDC controllers</h3>
-            <p>For low-voltage, high-power sensorless BLDC motors. One inverter can drive two sensorless BLDC motors.</p>
-            <p><a href="products.html#epump">See model parameters</a></p>
-          </article>
-          <article class="card">
-            <p class="kicker">Product line</p>
-            <h3>Low-voltage PMSM controllers</h3>
-            <p>Low-voltage low-power sensorless PMSM controllers, and low-voltage mid-power sensored PMSM controllers.</p>
-            <p><a href="products.html#pmsm">See model parameters</a></p>
-          </article>
-          <article class="card">
-            <p class="kicker">Product line</p>
-            <h3>High-voltage compressor controllers</h3>
-            <p>High-voltage, high-power sensorless PMSM control. Rated voltage {hv_voltage(lang)}.</p>
-            <p><a href="products.html#compressor">See model parameters</a></p>
-          </article>
-          <article class="card">
-            <p class="kicker">Software services</p>
-            <h3>Custom development and AUTOSAR basic software</h3>
-            <p>Custom software development and AUTOSAR basic software / MCAL development. Cases are described by application.</p>
-            <p><a href="products.html#software">See software services</a></p>
-          </article>
+        <div class="video-grid">
+{chr(10).join(video_html)}
+        </div>
+      </div>
+    </section>
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>{cards_title}</h2>
+        </div>
+        <div class="image-card-grid">
+{chr(10).join(card_html)}
         </div>
       </div>
     </section>
 {culture_teaser(lang)}
-    <section class="section{" section-alt" if PUBLISH_CULTURE else ""}">
-      <div class="wrap contact-grid">
-        <article class="contact-card">
-          <p class="eyebrow">Contact</p>
-          <h2>Address and contact details</h2>
+    <section class="section section-alt">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>{contact_title}</h2>
+        </div>
+        <article class="image-card contact-image-card">
+          <div class="contact-visual" aria-hidden="true"></div>
+          <div class="image-card-body">
+            <strong>{contact_title}</strong>
 {contact_dl(lang)}
-        </article>
-        <article class="contact-card">
-          <h2>Project enquiries</h2>
-          <p>For motor controller parameters, custom software development, or AUTOSAR basic software / MCAL development, please contact us by email or phone.</p>
-          <p><a class="btn btn-primary" href="contact.html">Go to contact</a></p>
+            <p><a class="btn btn-primary" href="contact.html">{contact_more}</a></p>
+          </div>
         </article>
       </div>
     </section>"""
@@ -1074,6 +1071,13 @@ def copy_assets() -> None:
         "favicon.ico",
         "apple-touch-icon.png",
         "avatar-light.png",
+        "hero-01-company.jpg",
+        "hero-02-hv.jpg",
+        "hero-03-lv.jpg",
+        "hero-04-software.jpg",
+        "card-hv.jpg",
+        "card-lv.jpg",
+        "card-software.jpg",
     ]:
         src = ASSET_SRC / "img" / name
         if src.exists():

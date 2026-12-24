@@ -43,77 +43,134 @@
     </div>
   </header>
   <main id="main">
-    <section class="hero">
-      <div class="wrap hero-grid">
-        <div>
-          <p class="eyebrow">南京 · 江宁</p>
-          <h1>电机控制器与汽车电子软件</h1>
-          <p class="lead">南京致佑源科技有限公司面向电动压缩机、电动泵提供电机控制器，并提供软件定制开发与 AUTOSAR 基础软件 / MCAL 开发服务。</p>
-          <div class="btn-row">
-            <a class="btn btn-primary" href="products.html">查看产品</a>
-            <a class="btn btn-secondary" href="about.html">关于我们</a>
+    <section class="hero-carousel" data-carousel aria-roledescription="carousel" aria-label="关于致佑源">
+      <div class="hero-track">
+        <article class="hero-slide is-active" data-slide>
+          <img src="assets/img/hero-01-company.jpg" width="1920" height="900" alt="电动压缩机与控制器示意图">
+          <div class="hero-copy">
+            <h1>专注电机控制器与汽车软件服务</h1>
+            <a class="btn btn-primary" href="about.html">关于我们</a>
           </div>
+        </article>
+        <article class="hero-slide" data-slide aria-hidden="true">
+          <img src="assets/img/hero-02-hv.jpg" width="1920" height="900" alt="高压压缩机控制器示意图">
+          <div class="hero-copy">
+            <h2>高压压缩机控制器</h2>
+            <a class="btn btn-primary" href="products.html#compressor">查看产品</a>
+          </div>
+        </article>
+        <article class="hero-slide" data-slide aria-hidden="true">
+          <img src="assets/img/hero-03-lv.jpg" width="1920" height="900" alt="低压控制器示意图">
+          <div class="hero-copy">
+            <h2>低压双电机驱动</h2>
+            <a class="btn btn-primary" href="products.html#epump">查看产品</a>
+          </div>
+        </article>
+        <article class="hero-slide" data-slide aria-hidden="true">
+          <img src="assets/img/hero-04-software.jpg" width="1920" height="900" alt="汽车电子软件服务示意图">
+          <div class="hero-copy">
+            <h2>软件定制开发与 AUTOSAR 基础软件</h2>
+            <a class="btn btn-primary" href="products.html#software">查看软件服务</a>
+          </div>
+        </article>
+      </div>
+      <div class="hero-controls">
+        <button type="button" class="hero-nav" data-slide-prev aria-label="上一张">‹</button>
+        <div class="hero-dots" data-slide-dots>
+          <button type="button" class="hero-dot is-active" data-slide-to="0" aria-label="1"></button><button type="button" class="hero-dot" data-slide-to="1" aria-label="2"></button><button type="button" class="hero-dot" data-slide-to="2" aria-label="3"></button><button type="button" class="hero-dot" data-slide-to="3" aria-label="4"></button>
         </div>
-        <div class="hero-logo">
-          <img src="assets/img/logo-light.svg" width="280" height="280" alt="致佑源 LOSTECH 标志">
-        </div>
+        <button type="button" class="hero-nav" data-slide-next aria-label="下一张">›</button>
+        <button type="button" class="hero-pause" data-slide-pause aria-pressed="false" data-label-pause="暂停轮播" data-label-play="继续轮播">暂停轮播</button>
       </div>
     </section>
     <section class="section">
-      <div class="wrap grid-2">
-        <div class="prose">
-          <p class="eyebrow">公司简介</p>
-          <h2>关于致佑源</h2>
-          <p>公司位于南京市江宁区，成立于 2020 年。主营业务包括电机控制器与软件服务。电机控制器覆盖电动压缩机控制器与电动泵控制器；软件服务包括软件定制开发与 AUTOSAR 基础软件开发。</p>
-          <p><a href="about.html">阅读公司简介</a></p>
-        </div>
-        <article class="card">
-          <p class="kicker">成立时间</p>
-          <h3>2020 年</h3>
-          <p>公司位于六朝古都南京市江宁区。</p>
-        </article>
+      <div class="wrap home-intro">
+        <p class="eyebrow">公司简介</p>
+        <h2>关于致佑源</h2>
+        <p>南京致佑源科技有限公司位于南京市江宁区，成立于 2020 年。公司提供电动压缩机与电动泵电机控制器，以及软件定制开发与 AUTOSAR 基础软件服务。</p>
+        <p><a href="about.html">阅读公司简介</a></p>
       </div>
     </section>
     <section class="section section-alt">
       <div class="wrap">
         <div class="section-head">
-          <h2>产品与服务</h2>
-          <p>按产品线与应用进入对应内容。</p>
+          <h2>产品视频</h2>
+          <p>竖版视频将在封面确认后上线。点击封面后播放，不会自动播放。</p>
         </div>
-        <div class="grid-2">
-          <article class="card">
-            <p class="kicker">产品线</p>
-            <h3>低压电动泵 / BLDC 控制器</h3>
-            <p>适用于低压大功率无感 BLDC 电机，可同时驱动 2 个无感 BLDC 电机。</p>
-            <p><a href="products.html#epump">查看型号参数</a></p>
-          </article>
-          <article class="card">
-            <p class="kicker">产品线</p>
-            <h3>低压 PMSM 控制器</h3>
-            <p>覆盖低压小功率无感 PMSM，以及低压中功率有感 PMSM 控制器。</p>
-            <p><a href="products.html#pmsm">查看型号参数</a></p>
-          </article>
-          <article class="card">
-            <p class="kicker">产品线</p>
+        <div class="video-grid">
+          <article class="video-card">
+            <div class="video-frame">
+              <button type="button" class="video-cover" data-video-play aria-label="播放 高压压缩机控制器">
+                <span class="video-placeholder">封面待更新</span>
+                <span class="video-play">播放</span>
+              </button>
+              <video playsinline preload="none" controls hidden data-video></video>
+            </div>
             <h3>高压压缩机控制器</h3>
-            <p>高压大功率无感 PMSM 电机控制。额定工作电压 <span data-hv-voltage>350V-900V</span>。</p>
-            <p><a href="products.html#compressor">查看型号参数</a></p>
           </article>
-          <article class="card">
-            <p class="kicker">软件服务</p>
-            <h3>定制开发与 AUTOSAR 基础软件</h3>
-            <p>软件定制开发，以及 AUTOSAR 基础软件 / MCAL 开发。案例按应用描述。</p>
-            <p><a href="products.html#software">查看软件服务</a></p>
+          <article class="video-card">
+            <div class="video-frame">
+              <button type="button" class="video-cover" data-video-play aria-label="播放 低压双电机驱动">
+                <span class="video-placeholder">封面待更新</span>
+                <span class="video-play">播放</span>
+              </button>
+              <video playsinline preload="none" controls hidden data-video></video>
+            </div>
+            <h3>低压双电机驱动</h3>
+          </article>
+          <article class="video-card">
+            <div class="video-frame">
+              <button type="button" class="video-cover" data-video-play aria-label="播放 电机控制">
+                <span class="video-placeholder">封面待更新</span>
+                <span class="video-play">播放</span>
+              </button>
+              <video playsinline preload="none" controls hidden data-video></video>
+            </div>
+            <h3>电机控制</h3>
           </article>
         </div>
       </div>
     </section>
-
     <section class="section">
-      <div class="wrap contact-grid">
-        <article class="contact-card">
-          <p class="eyebrow">联系我们</p>
-          <h2>地址与联系方式</h2>
+      <div class="wrap">
+        <div class="section-head">
+          <h2>产品与服务</h2>
+        </div>
+        <div class="image-card-grid">
+          <a class="image-card" href="products.html#compressor">
+            <img src="assets/img/card-hv.jpg" width="1200" height="800" alt="高压压缩机与控制器示意图">
+            <span class="image-card-body">
+              <strong>高压压缩机控制器</strong>
+              <span>查看产品</span>
+            </span>
+          </a>
+          <a class="image-card" href="products.html#epump">
+            <img src="assets/img/card-lv.jpg" width="1200" height="800" alt="低压控制器示意图">
+            <span class="image-card-body">
+              <strong>低压电动泵与电机控制器</strong>
+              <span>查看产品</span>
+            </span>
+          </a>
+          <a class="image-card" href="products.html#software">
+            <img src="assets/img/card-software.jpg" width="1200" height="800" alt="软件服务示意图">
+            <span class="image-card-body">
+              <strong>软件定制开发与 AUTOSAR 基础软件</strong>
+              <span>查看软件服务</span>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>联系我们</h2>
+        </div>
+        <article class="image-card contact-image-card">
+          <div class="contact-visual" aria-hidden="true"></div>
+          <div class="image-card-body">
+            <strong>联系我们</strong>
           <p class="pending-note">联系渠道 <span class="pending-mark">待确认</span>：线索承接方式尚未确定，以下电话与邮箱仍按公司介绍材料列出。</p>
           <dl>
             <dt>公司</dt>
@@ -127,11 +184,8 @@
             <dt>联系人</dt>
             <dd>彭龙</dd>
           </dl>
-        </article>
-        <article class="contact-card">
-          <h2>业务沟通</h2>
-          <p>如需了解电机控制器型号参数，或软件定制开发、AUTOSAR 基础软件 / MCAL 开发，请通过邮箱或电话联系。</p>
-          <p><a class="btn btn-primary" href="contact.html">前往联系页</a></p>
+            <p><a class="btn btn-primary" href="contact.html">前往联系页</a></p>
+          </div>
         </article>
       </div>
     </section>

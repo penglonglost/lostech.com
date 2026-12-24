@@ -43,77 +43,134 @@
     </div>
   </header>
   <main id="main">
-    <section class="hero">
-      <div class="wrap hero-grid">
-        <div>
-          <p class="eyebrow">Nanjing · Jiangning</p>
-          <h1>Motor controllers and automotive software</h1>
-          <p class="lead">Nanjing LOSTECH Technology Co., Ltd. supplies motor controllers for e-compressors and e-pumps, and provides custom software development plus AUTOSAR basic software / MCAL development.</p>
-          <div class="btn-row">
-            <a class="btn btn-primary" href="products.html">View products</a>
-            <a class="btn btn-secondary" href="about.html">About us</a>
+    <section class="hero-carousel" data-carousel aria-roledescription="carousel" aria-label="About LOSTECH">
+      <div class="hero-track">
+        <article class="hero-slide is-active" data-slide>
+          <img src="../assets/img/hero-01-company.jpg" width="1920" height="900" alt="Illustration of an e-compressor and controller">
+          <div class="hero-copy">
+            <h1>Motor controllers and automotive software</h1>
+            <a class="btn btn-primary" href="about.html">About us</a>
           </div>
+        </article>
+        <article class="hero-slide" data-slide aria-hidden="true">
+          <img src="../assets/img/hero-02-hv.jpg" width="1920" height="900" alt="Illustration of a high-voltage compressor controller">
+          <div class="hero-copy">
+            <h2>High-voltage compressor controllers</h2>
+            <a class="btn btn-primary" href="products.html#compressor">View products</a>
+          </div>
+        </article>
+        <article class="hero-slide" data-slide aria-hidden="true">
+          <img src="../assets/img/hero-03-lv.jpg" width="1920" height="900" alt="Illustration of a low-voltage controller">
+          <div class="hero-copy">
+            <h2>Low-voltage dual-motor drive</h2>
+            <a class="btn btn-primary" href="products.html#epump">View products</a>
+          </div>
+        </article>
+        <article class="hero-slide" data-slide aria-hidden="true">
+          <img src="../assets/img/hero-04-software.jpg" width="1920" height="900" alt="Illustration for automotive software services">
+          <div class="hero-copy">
+            <h2>Custom software and AUTOSAR basic software</h2>
+            <a class="btn btn-primary" href="products.html#software">View software</a>
+          </div>
+        </article>
+      </div>
+      <div class="hero-controls">
+        <button type="button" class="hero-nav" data-slide-prev aria-label="Previous slide">‹</button>
+        <div class="hero-dots" data-slide-dots>
+          <button type="button" class="hero-dot is-active" data-slide-to="0" aria-label="1"></button><button type="button" class="hero-dot" data-slide-to="1" aria-label="2"></button><button type="button" class="hero-dot" data-slide-to="2" aria-label="3"></button><button type="button" class="hero-dot" data-slide-to="3" aria-label="4"></button>
         </div>
-        <div class="hero-logo">
-          <img src="../assets/img/logo-light.svg" width="280" height="280" alt="LOSTECH logo">
-        </div>
+        <button type="button" class="hero-nav" data-slide-next aria-label="Next slide">›</button>
+        <button type="button" class="hero-pause" data-slide-pause aria-pressed="false" data-label-pause="Pause carousel" data-label-play="Play carousel">Pause carousel</button>
       </div>
     </section>
     <section class="section">
-      <div class="wrap grid-2">
-        <div class="prose">
-          <p class="eyebrow">Company profile</p>
-          <h2>About LOSTECH</h2>
-          <p>The company is located in Jiangning District, Nanjing, and was founded in 2020. Its business covers motor controllers and software services. Motor controllers include e-compressor controllers and e-pump controllers. Software services include custom software development and AUTOSAR basic software development.</p>
-          <p><a href="about.html">Read the company profile</a></p>
-        </div>
-        <article class="card">
-          <p class="kicker">Founded</p>
-          <h3>2020</h3>
-          <p>Based in Jiangning District, Nanjing.</p>
-        </article>
+      <div class="wrap home-intro">
+        <p class="eyebrow">Company profile</p>
+        <h2>About LOSTECH</h2>
+        <p>Nanjing LOSTECH Technology Co., Ltd. is based in Jiangning District, Nanjing, and was founded in 2020. The company supplies motor controllers for e-compressors and e-pumps, plus custom software development and AUTOSAR basic software services.</p>
+        <p><a href="about.html">Read the company profile</a></p>
       </div>
     </section>
     <section class="section section-alt">
       <div class="wrap">
         <div class="section-head">
-          <h2>Products and services</h2>
-          <p>Enter by product line and application.</p>
+          <h2>Product videos</h2>
+          <p>Portrait videos will be added after the covers are confirmed. Playback starts only after a visitor clicks the cover.</p>
         </div>
-        <div class="grid-2">
-          <article class="card">
-            <p class="kicker">Product line</p>
-            <h3>Low-voltage e-pump / BLDC controllers</h3>
-            <p>For low-voltage, high-power sensorless BLDC motors. One inverter can drive two sensorless BLDC motors.</p>
-            <p><a href="products.html#epump">See model parameters</a></p>
+        <div class="video-grid">
+          <article class="video-card">
+            <div class="video-frame">
+              <button type="button" class="video-cover" data-video-play aria-label="Play High-voltage compressor controller">
+                <span class="video-placeholder">Cover pending</span>
+                <span class="video-play">Play</span>
+              </button>
+              <video playsinline preload="none" controls hidden data-video></video>
+            </div>
+            <h3>High-voltage compressor controller</h3>
           </article>
-          <article class="card">
-            <p class="kicker">Product line</p>
-            <h3>Low-voltage PMSM controllers</h3>
-            <p>Low-voltage low-power sensorless PMSM controllers, and low-voltage mid-power sensored PMSM controllers.</p>
-            <p><a href="products.html#pmsm">See model parameters</a></p>
+          <article class="video-card">
+            <div class="video-frame">
+              <button type="button" class="video-cover" data-video-play aria-label="Play Low-voltage dual-motor drive">
+                <span class="video-placeholder">Cover pending</span>
+                <span class="video-play">Play</span>
+              </button>
+              <video playsinline preload="none" controls hidden data-video></video>
+            </div>
+            <h3>Low-voltage dual-motor drive</h3>
           </article>
-          <article class="card">
-            <p class="kicker">Product line</p>
-            <h3>High-voltage compressor controllers</h3>
-            <p>High-voltage, high-power sensorless PMSM control. Rated voltage <span data-hv-voltage>350V–900V</span>.</p>
-            <p><a href="products.html#compressor">See model parameters</a></p>
-          </article>
-          <article class="card">
-            <p class="kicker">Software services</p>
-            <h3>Custom development and AUTOSAR basic software</h3>
-            <p>Custom software development and AUTOSAR basic software / MCAL development. Cases are described by application.</p>
-            <p><a href="products.html#software">See software services</a></p>
+          <article class="video-card">
+            <div class="video-frame">
+              <button type="button" class="video-cover" data-video-play aria-label="Play Motor control">
+                <span class="video-placeholder">Cover pending</span>
+                <span class="video-play">Play</span>
+              </button>
+              <video playsinline preload="none" controls hidden data-video></video>
+            </div>
+            <h3>Motor control</h3>
           </article>
         </div>
       </div>
     </section>
-
     <section class="section">
-      <div class="wrap contact-grid">
-        <article class="contact-card">
-          <p class="eyebrow">Contact</p>
-          <h2>Address and contact details</h2>
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Products and services</h2>
+        </div>
+        <div class="image-card-grid">
+          <a class="image-card" href="products.html#compressor">
+            <img src="../assets/img/card-hv.jpg" width="1200" height="800" alt="Illustration of a high-voltage compressor and controller">
+            <span class="image-card-body">
+              <strong>High-voltage compressor controllers</strong>
+              <span>View products</span>
+            </span>
+          </a>
+          <a class="image-card" href="products.html#epump">
+            <img src="../assets/img/card-lv.jpg" width="1200" height="800" alt="Illustration of a low-voltage controller">
+            <span class="image-card-body">
+              <strong>Low-voltage e-pump and motor controllers</strong>
+              <span>View products</span>
+            </span>
+          </a>
+          <a class="image-card" href="products.html#software">
+            <img src="../assets/img/card-software.jpg" width="1200" height="800" alt="Illustration for software services">
+            <span class="image-card-body">
+              <strong>Custom software and AUTOSAR basic software</strong>
+              <span>View software</span>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Contact</h2>
+        </div>
+        <article class="image-card contact-image-card">
+          <div class="contact-visual" aria-hidden="true"></div>
+          <div class="image-card-body">
+            <strong>Contact</strong>
           <p class="pending-note">Contact channel <span class="pending-mark">pending confirmation</span>: the lead-capture method is not decided. The phone number and email below remain as listed in the company brochure.</p>
           <dl>
             <dt>Company</dt>
@@ -127,11 +184,8 @@
             <dt>Contact</dt>
             <dd>Peng Long</dd>
           </dl>
-        </article>
-        <article class="contact-card">
-          <h2>Project enquiries</h2>
-          <p>For motor controller parameters, custom software development, or AUTOSAR basic software / MCAL development, please contact us by email or phone.</p>
-          <p><a class="btn btn-primary" href="contact.html">Go to contact</a></p>
+            <p><a class="btn btn-primary" href="contact.html">Go to contact</a></p>
+          </div>
         </article>
       </div>
     </section>

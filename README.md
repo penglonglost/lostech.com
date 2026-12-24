@@ -63,6 +63,17 @@ python3 -m http.server 8080 --directory site
 
 已确认额定工作电压为中文 `350V-900V`、英文 `350V–900V`。页面默认文字与 `site/js/config.js` 使用同一写法。`Z28_24402Bsc` 不再列出最高工作电流。
 
+## 首页素材
+
+首页轮播与卡片图片位于 `assets/img/`，构建时复制到 `site/assets/img/`。当前文件为临时横版素材，替换时保持文件名：
+
+- `hero-01-company.jpg`、`hero-02-hv.jpg`、`hero-03-lv.jpg`、`hero-04-software.jpg`（1920×900）
+- `card-hv.jpg`、`card-lv.jpg`、`card-software.jpg`（1200×800）
+
+产品视频区按 9:16 竖版预留。确认后的视频放到页面中的 `<video data-src="...">`，封面使用不含旧电压口径和电流数字的竖版海报。视频不会自动播放。
+
+营销制作说明见 `docs/homepage-asset-brief.md`，该文件不进入 `site/`。
+
 ## 品牌
 
 浅色背景使用浅色主标 `site/assets/img/logo-light.svg`。浅底强调色为 `#0284C7`，主色为 `#0F172A`。字体为 Noto Sans CJK SC，并回退到 PingFang SC / Microsoft YaHei。标志文件按定稿原样使用，未改图形。
