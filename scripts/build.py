@@ -50,7 +50,7 @@ COPY = {
         "brand_cn": "致佑源",
         "footer_nav": "导航",
         "footer_contact": "联系",
-        "address": "南京市雨花台区大周路32号2幢1226、1227室",
+        "address": "江苏省南京市江宁区谷和工业园1幢502",
         "email": "penglong@lostech.cn",
         "phone": "17302508923",
         "person": "彭龙",
@@ -67,7 +67,7 @@ COPY = {
         "brand_cn": "致佑源",
         "footer_nav": "Navigate",
         "footer_contact": "Contact",
-        "address": "Room 1226 & 1227, Building 2, No. 32 Dazhou Road, Yuhuatai District, Nanjing",
+        "address": "Room 502, Building 1, Guhe Industrial Park, Jiangning District, Nanjing, Jiangsu, China",
         "email": "penglong@lostech.cn",
         "phone": "17302508923",
         "person": "Peng Long",
@@ -247,7 +247,7 @@ def home(lang: str) -> str:
         body = f"""    <section class="hero">
       <div class="wrap hero-grid">
         <div>
-          <p class="eyebrow">南京 · 雨花台</p>
+          <p class="eyebrow">南京 · 江宁</p>
           <h1>电机控制器与汽车电子软件</h1>
           <p class="lead">南京致佑源科技有限公司面向电动压缩机、电动泵提供电机控制器，并提供软件定制开发与 AUTOSAR 基础软件 / MCAL 开发服务。</p>
           <div class="btn-row">
@@ -265,13 +265,13 @@ def home(lang: str) -> str:
         <div class="prose">
           <p class="eyebrow">公司简介</p>
           <h2>关于致佑源</h2>
-          <p>公司位于南京市雨花台，成立于 2020 年。主营业务包括电机控制器与软件服务。电机控制器覆盖电动压缩机控制器与电动泵控制器；软件服务包括软件定制开发与 AUTOSAR 基础软件开发。</p>
+          <p>公司位于南京市江宁区，成立于 2020 年。主营业务包括电机控制器与软件服务。电机控制器覆盖电动压缩机控制器与电动泵控制器；软件服务包括软件定制开发与 AUTOSAR 基础软件开发。</p>
           <p><a href="about.html">阅读公司简介</a></p>
         </div>
         <article class="card">
           <p class="kicker">成立时间</p>
           <h3>2020 年</h3>
-          <p>公司位于六朝古都南京市雨花台。</p>
+          <p>公司位于六朝古都南京市江宁区。</p>
         </article>
       </div>
     </section>
@@ -329,7 +329,7 @@ def home(lang: str) -> str:
     body = f"""    <section class="hero">
       <div class="wrap hero-grid">
         <div>
-          <p class="eyebrow">Nanjing · Yuhuatai</p>
+          <p class="eyebrow">Nanjing · Jiangning</p>
           <h1>Motor controllers and automotive software</h1>
           <p class="lead">Nanjing LOSTECH Technology Co., Ltd. supplies motor controllers for e-compressors and e-pumps, and provides custom software development plus AUTOSAR basic software / MCAL development.</p>
           <div class="btn-row">
@@ -347,13 +347,13 @@ def home(lang: str) -> str:
         <div class="prose">
           <p class="eyebrow">Company profile</p>
           <h2>About LOSTECH</h2>
-          <p>The company is located in Yuhuatai, Nanjing, and was founded in 2020. Its business covers motor controllers and software services. Motor controllers include e-compressor controllers and e-pump controllers. Software services include custom software development and AUTOSAR basic software development.</p>
+          <p>The company is located in Jiangning District, Nanjing, and was founded in 2020. Its business covers motor controllers and software services. Motor controllers include e-compressor controllers and e-pump controllers. Software services include custom software development and AUTOSAR basic software development.</p>
           <p><a href="about.html">Read the company profile</a></p>
         </div>
         <article class="card">
           <p class="kicker">Founded</p>
           <h3>2020</h3>
-          <p>Based in Yuhuatai, Nanjing.</p>
+          <p>Based in Jiangning District, Nanjing.</p>
         </article>
       </div>
     </section>
@@ -413,7 +413,7 @@ def about(lang: str) -> str:
     t = COPY[lang]
     if lang == "zh":
         title = "关于我们｜致佑源 LOSTECH"
-        desc = "南京致佑源科技有限公司位于南京市雨花台，成立于 2020 年，从事电机控制器与软件服务。"
+        desc = "南京致佑源科技有限公司位于南京市江宁区，成立于 2020 年，从事电机控制器与软件服务。"
         body = f"""    <section class="page-hero">
       <div class="wrap">
         <p class="eyebrow">关于我们</p>
@@ -424,7 +424,7 @@ def about(lang: str) -> str:
     <section class="section">
       <div class="wrap prose">
         <h2>基本信息</h2>
-        <p>公司位于六朝古都南京市雨花台，成立于 2020 年。</p>
+        <p>公司位于六朝古都南京市江宁区，成立于 2020 年。</p>
         <p>主营业务包括电机控制器与软件服务。电机控制器覆盖电动压缩机控制器与电动泵控制器。软件服务包括软件定制开发与 AUTOSAR 基础软件开发。</p>
         <p>产品面向 PMSM / BLDC 电机控制应用，软件服务按控制器应用提供诊断、Bootloader 与芯片基础软件开发。</p>
       </div>
@@ -466,7 +466,7 @@ def about(lang: str) -> str:
         return layout(lang, "about.html", title, desc, body)
 
     title = "About | LOSTECH"
-    desc = "Nanjing LOSTECH Technology Co., Ltd. is based in Yuhuatai, Nanjing, and was founded in 2020."
+    desc = "Nanjing LOSTECH Technology Co., Ltd. is based in Jiangning District, Nanjing, and was founded in 2020."
     body = f"""    <section class="page-hero">
       <div class="wrap">
         <p class="eyebrow">About</p>
@@ -477,7 +477,7 @@ def about(lang: str) -> str:
     <section class="section">
       <div class="wrap prose">
         <h2>Overview</h2>
-        <p>The company is located in Yuhuatai, Nanjing, and was founded in 2020.</p>
+        <p>The company is located in Jiangning District, Nanjing, and was founded in 2020.</p>
         <p>Its business covers motor controllers and software services. Motor controllers include e-compressor controllers and e-pump controllers. Software services include custom software development and AUTOSAR basic software development.</p>
         <p>Products serve PMSM / BLDC motor control applications. Software services cover diagnostics, bootloader work, and MCU basic software by controller application.</p>
       </div>
@@ -527,7 +527,7 @@ def products(lang: str) -> str:
       <div class="wrap">
         <p class="eyebrow">产品</p>
         <h1>产品与服务</h1>
-        <p>产品线包括低压电动泵 / BLDC 控制器、低压 PMSM 控制器与高压压缩机控制器。软件服务包括定制开发与 AUTOSAR 基础软件 / MCAL。下表参数摘自公司介绍材料。高压压缩机控制器额定工作电压按材料写作 {hv_voltage(lang)}。</p>
+        <p>产品线包括低压电动泵 / BLDC 控制器、低压 PMSM 控制器与高压压缩机控制器。软件服务包括定制开发与 AUTOSAR 基础软件 / MCAL。下表参数摘自公司介绍材料。高压压缩机控制器额定工作电压为 {hv_voltage(lang)}。</p>
       </div>
     </section>
     <section class="section">
@@ -649,7 +649,7 @@ def products(lang: str) -> str:
       <div class="wrap">
         <p class="eyebrow">Products</p>
         <h1>Products and services</h1>
-        <p>Product lines include low-voltage e-pump / BLDC controllers, low-voltage PMSM controllers, and high-voltage compressor controllers. Software services include custom development and AUTOSAR basic software / MCAL. Parameters below follow the company brochure. High-voltage compressor controller rated voltage is written as {hv_voltage(lang)}.</p>
+        <p>Product lines include low-voltage e-pump / BLDC controllers, low-voltage PMSM controllers, and high-voltage compressor controllers. Software services include custom development and AUTOSAR basic software / MCAL. High-voltage compressor controller rated operating voltage is {hv_voltage(lang)}.</p>
       </div>
     </section>
     <section class="section">
