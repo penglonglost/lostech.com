@@ -89,7 +89,8 @@ def header(lang: str, current: str) -> str:
     p = prefix(lang)
     nav_links = []
     for href, label in NAV[lang]:
-        current_attr = ' aria-current="page"' if href == current else ""
+        nav_current = "products.html" if current == "software.html" else current
+        current_attr = ' aria-current="page"' if href == nav_current else ""
         nav_links.append(f'<a href="{href}"{current_attr}>{label}</a>')
     zh_href = page_href(lang, current, "zh")
     en_href = page_href(lang, current, "en")
@@ -140,8 +141,8 @@ def footer(lang: str) -> str:
       <div>
         <h2>{t["footer_contact"]}</h2>
         <p>{t["address"]}<br>
-        <a href="mailto:{t["email"]}">{t["email"]}</a><br>
-        <a href="tel:{t["phone"]}">{t["phone"]}</a></p>
+        <a href="mailto:{t["email"]}">{t["email"]}</a> {pending_mark(lang)}<br>
+        <a href="tel:{t["phone"]}">{t["phone"]}</a> {pending_mark(lang)}</p>
       </div>
     </div>
     <div class="wrap footer-meta">© {t["rights"]}</div>
@@ -187,30 +188,42 @@ def layout(lang: str, current: str, title: str, description: str, body: str) -> 
 """
 
 
+def pending_mark(lang: str) -> str:
+    label = "待确认" if lang == "zh" else "pending confirmation"
+    return f'<span class="pending-mark">{label}</span>'
+
+
+def hv_voltage(lang: str) -> str:
+    return f'<span data-hv-voltage>{HV_VOLTAGE}</span> {pending_mark(lang)}'
+
+
 def contact_dl(lang: str) -> str:
     t = COPY[lang]
+    mark = pending_mark(lang)
     if lang == "zh":
-        return f"""          <dl>
+        return f"""          <p class="pending-note">联系渠道 {mark}：线索承接方式尚未确定，以下电话与邮箱仍按公司介绍材料列出。</p>
+          <dl>
             <dt>公司</dt>
             <dd>南京致佑源科技有限公司</dd>
             <dt>地址</dt>
             <dd>{t["address"]}</dd>
             <dt>邮箱</dt>
-            <dd><a href="mailto:{t["email"]}">{t["email"]}</a></dd>
+            <dd><a href="mailto:{t["email"]}">{t["email"]}</a> {mark}</dd>
             <dt>电话</dt>
-            <dd><a href="tel:{t["phone"]}">{t["phone"]}</a></dd>
+            <dd><a href="tel:{t["phone"]}">{t["phone"]}</a> {mark}</dd>
             <dt>联系人</dt>
             <dd>{t["person"]}</dd>
           </dl>"""
-    return f"""          <dl>
+    return f"""          <p class="pending-note">Contact channel {mark}: the lead-capture method is not decided. The phone number and email below remain as listed in the company brochure.</p>
+          <dl>
             <dt>Company</dt>
             <dd>Nanjing LOSTECH Technology Co., Ltd.</dd>
             <dt>Address</dt>
             <dd>{t["address"]}</dd>
             <dt>Email</dt>
-            <dd><a href="mailto:{t["email"]}">{t["email"]}</a></dd>
+            <dd><a href="mailto:{t["email"]}">{t["email"]}</a> {mark}</dd>
             <dt>Phone</dt>
-            <dd><a href="tel:{t["phone"]}">{t["phone"]}</a></dd>
+            <dd><a href="tel:{t["phone"]}">{t["phone"]}</a> {mark}</dd>
             <dt>Contact</dt>
             <dd>{t["person"]}</dd>
           </dl>"""
@@ -272,7 +285,7 @@ def home(lang: str) -> str:
           <article class="card">
             <p class="kicker">产品线</p>
             <h3>高压压缩机控制器</h3>
-            <p>高压大功率无感 PMSM 电机控制。额定工作电压 <span data-hv-voltage>{HV_VOLTAGE}</span>。</p>
+            <p>高压大功率无感 PMSM 电机控制。额定工作电压 {hv_voltage(lang)}。</p>
             <p><a href="products.html#compressor">查看型号参数</a></p>
           </article>
           <article class="card">
@@ -380,7 +393,7 @@ def home(lang: str) -> str:
           <article class="card">
             <p class="kicker">Product line</p>
             <h3>High-voltage compressor controllers</h3>
-            <p>High-voltage, high-power sensorless PMSM control. Rated voltage <span data-hv-voltage>{HV_VOLTAGE}</span>.</p>
+            <p>High-voltage, high-power sensorless PMSM control. Rated voltage {hv_voltage(lang)}.</p>
             <p><a href="products.html#compressor">See model parameters</a></p>
           </article>
           <article class="card">
@@ -554,7 +567,7 @@ def products(lang: str) -> str:
       <div class="wrap">
         <p class="eyebrow">产品</p>
         <h1>产品与服务</h1>
-        <p>产品线包括低压电动泵 / BLDC 控制器、低压 PMSM 控制器与高压压缩机控制器。软件服务包括定制开发与 AUTOSAR 基础软件 / MCAL。下表参数摘自公司介绍材料。高压压缩机控制器额定工作电压按材料写作 <span data-hv-voltage>{HV_VOLTAGE}</span>。</p>
+        <p>产品线包括低压电动泵 / BLDC 控制器、低压 PMSM 控制器与高压压缩机控制器。软件服务包括定制开发与 AUTOSAR 基础软件 / MCAL。下表参数摘自公司介绍材料。高压压缩机控制器额定工作电压按材料写作 {hv_voltage(lang)}。</p>
       </div>
     </section>
     <section class="section">
@@ -621,13 +634,14 @@ def products(lang: str) -> str:
                 <tr>
                   <td class="model" data-label="型号">Z32_3H201Psc<br>Z32_8H101Psc</td>
                   <td data-label="特点">高压大功率无感 PMSM 电机控制，例如电动汽车电动压缩机。</td>
-                  <td data-label="参数">额定工作电压：<span data-hv-voltage>{HV_VOLTAGE}</span><br>最高工作电流：20A，10A<br>工作温度：-40 ~ 105℃<br>控制接口：PWM、LIN、CAN<br>诊断功能：过流、过压等<br>其他功能：标定、在线更新 OTA</td>
+                  <td data-label="参数">额定工作电压：{hv_voltage(lang)}<br>最高工作电流：20A，10A {pending_mark(lang)}<br>工作温度：-40 ~ 105℃<br>控制接口：PWM、LIN、CAN<br>诊断功能：过流、过压等<br>其他功能：标定、在线更新 OTA</td>
                 </tr>
               </tbody>
             </table>
           </div>
           <ul class="legend">
             <li>型号说明：s = 0 无感；c = 1 PWM，3 CAN，4 LIN。</li>
+            <li class="pending-note">型号与最高工作电流的对应关系 {pending_mark(lang)}：材料写作 Z32_3H201Psc / Z32_8H101Psc，最高工作电流 20A，10A。</li>
           </ul>
         </article>
       </div>
@@ -675,7 +689,7 @@ def products(lang: str) -> str:
       <div class="wrap">
         <p class="eyebrow">Products</p>
         <h1>Products and services</h1>
-        <p>Product lines include low-voltage e-pump / BLDC controllers, low-voltage PMSM controllers, and high-voltage compressor controllers. Software services include custom development and AUTOSAR basic software / MCAL. Parameters below follow the company brochure. High-voltage compressor controller rated voltage is written as <span data-hv-voltage>{HV_VOLTAGE}</span>.</p>
+        <p>Product lines include low-voltage e-pump / BLDC controllers, low-voltage PMSM controllers, and high-voltage compressor controllers. Software services include custom development and AUTOSAR basic software / MCAL. Parameters below follow the company brochure. High-voltage compressor controller rated voltage is written as {hv_voltage(lang)}.</p>
       </div>
     </section>
     <section class="section">
@@ -742,13 +756,14 @@ def products(lang: str) -> str:
                 <tr>
                   <td class="model" data-label="Model">Z32_3H201Psc<br>Z32_8H101Psc</td>
                   <td data-label="Usage">High-voltage high-power sensorless PMSM control, for example an EV e-compressor.</td>
-                  <td data-label="Parameters">Rated voltage: <span data-hv-voltage>{HV_VOLTAGE}</span><br>Maximum current: 20A, 10A<br>Temperature: -40 ~ 105℃<br>Communication: PWM, LIN, CAN<br>Diagnostics: over current, over voltage, etc.<br>Additional: calibration, OTA</td>
+                  <td data-label="Parameters">Rated voltage: {hv_voltage(lang)}<br>Maximum current: 20A, 10A {pending_mark(lang)}<br>Temperature: -40 ~ 105℃<br>Communication: PWM, LIN, CAN<br>Diagnostics: over current, over voltage, etc.<br>Additional: calibration, OTA</td>
                 </tr>
               </tbody>
             </table>
           </div>
           <ul class="legend">
             <li>Model code: s = 0 sensorless; c = 1 PWM, 3 CAN, 4 LIN.</li>
+            <li class="pending-note">Model-to-current correspondence {pending_mark(lang)}: the brochure lists Z32_3H201Psc / Z32_8H101Psc with maximum current 20A, 10A.</li>
           </ul>
         </article>
       </div>
@@ -946,46 +961,62 @@ def contact(lang: str) -> str:
 
 def not_found(lang: str) -> str:
     if lang == "zh":
-        body = """    <section class="page-hero">
+        body = """    <section class="page-hero not-found">
       <div class="wrap">
+        <p class="eyebrow">404</p>
         <h1>页面不存在</h1>
-        <p>请返回首页，或通过导航查看产品与联系方式。</p>
-        <div class="btn-row"><a class="btn btn-primary" href="index.html">返回首页</a></div>
+        <p>请返回首页，或通过导航查看关于我们、产品、企业文化与联系方式。</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="index.html">返回首页</a>
+          <a class="btn btn-secondary" href="contact.html">联系我们</a>
+        </div>
       </div>
     </section>"""
-        return layout(lang, "index.html", "页面不存在｜致佑源 LOSTECH", "页面不存在", body)
-    body = """    <section class="page-hero">
+        return layout(lang, "404.html", "页面不存在｜致佑源 LOSTECH", "请求的页面不存在。请返回致佑源 LOSTECH 首页或通过导航继续浏览。", body)
+    body = """    <section class="page-hero not-found">
       <div class="wrap">
+        <p class="eyebrow">404</p>
         <h1>Page not found</h1>
-        <p>Return to the home page, or use the navigation to view products and contact details.</p>
-        <div class="btn-row"><a class="btn btn-primary" href="index.html">Back to home</a></div>
+        <p>Return to the home page, or use the navigation to view About, Products, Culture and Contact.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="index.html">Back to home</a>
+          <a class="btn btn-secondary" href="contact.html">Contact</a>
+        </div>
       </div>
     </section>"""
-    return layout(lang, "index.html", "Page not found | LOSTECH", "Page not found", body)
+    return layout(lang, "404.html", "Page not found | LOSTECH", "The requested page was not found. Return to the LOSTECH home page or continue from the navigation.", body)
 
 
 def software_redirect(lang: str) -> str:
     target = "products.html#software"
     if lang == "zh":
         title = "软件服务｜致佑源 LOSTECH"
-        text = "软件服务已并入产品页。"
+        desc = "软件定制开发与 AUTOSAR 基础软件 / MCAL 开发，案例按应用描述。"
+        body = f"""    <section class="page-hero">
+      <div class="wrap">
+        <p class="eyebrow">软件服务</p>
+        <h1>软件服务已并入产品页</h1>
+        <p>定制开发与 AUTOSAR 基础软件内容现在位于产品页。</p>
+        <div class="btn-row"><a class="btn btn-primary" href="{target}">查看软件服务</a></div>
+      </div>
+    </section>"""
     else:
         title = "Software | LOSTECH"
-        text = "Software services are now part of the products page."
-    return f"""<!DOCTYPE html>
-<html lang="{"zh-CN" if lang == "zh" else "en"}">
-<head>
-  <meta charset="utf-8">
-  <meta http-equiv="refresh" content="0; url={target}">
-  <link rel="canonical" href="{target}">
-  <title>{title}</title>
-  <meta name="description" content="{text}">
-</head>
-<body>
-  <p><a href="{target}">{text}</a></p>
-</body>
-</html>
-"""
+        desc = "Custom software development and AUTOSAR basic software / MCAL development, described by application."
+        body = f"""    <section class="page-hero">
+      <div class="wrap">
+        <p class="eyebrow">Software</p>
+        <h1>Software services are on the products page</h1>
+        <p>Custom development and AUTOSAR basic software content now sits on the products page.</p>
+        <div class="btn-row"><a class="btn btn-primary" href="{target}">View software services</a></div>
+      </div>
+    </section>"""
+    html = layout(lang, "software.html", title, desc, body)
+    return html.replace(
+        "</head>",
+        f'  <meta http-equiv="refresh" content="0; url={target}">\n  <link rel="canonical" href="{target}">\n</head>',
+        1,
+    )
 
 
 def copy_assets() -> None:
