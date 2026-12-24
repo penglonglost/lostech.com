@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Products | LOSTECH motor controllers</title>
-  <meta name="description" content="LOSTECH motor controller models and parameters for e-compressors, e-pumps, PMSM and BLDC applications.">
+  <meta name="description" content="LOSTECH motor controller models and parameters for low-voltage e-pumps, low-voltage PMSM, high-voltage compressor controllers, and software services.">
   <meta property="og:title" content="Products | LOSTECH motor controllers">
-  <meta property="og:description" content="LOSTECH motor controller models and parameters for e-compressors, e-pumps, PMSM and BLDC applications.">
+  <meta property="og:description" content="LOSTECH motor controller models and parameters for low-voltage e-pumps, low-voltage PMSM, high-voltage compressor controllers, and software services.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_US">
   <link rel="canonical" href="products.html">
@@ -20,6 +20,7 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
+  <div class="draft-banner">Internal review draft · Content pending marketing confirmation</div>
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="index.html">
@@ -33,7 +34,7 @@
         <span></span>
       </button>
       <nav class="site-nav" id="site-nav" data-nav>
-        <a href="index.html">Home</a><a href="about.html">Company</a><a href="products.html" aria-current="page">Products</a><a href="software.html">Software</a><a href="contact.html">Contact</a>
+        <a href="index.html">Home</a><a href="about.html">About</a><a href="products.html" aria-current="page">Products</a><a href="culture.html">Culture</a><a href="contact.html">Contact</a>
         <div class="lang-switch">
           <a href="../products.html" hreflang="zh-CN">中文</a>
           <a href="products.html" aria-current="true" hreflang="en">EN</a>
@@ -45,14 +46,14 @@
     <section class="page-hero">
       <div class="wrap">
         <p class="eyebrow">Products</p>
-        <h1>Motor controllers</h1>
-        <p>The line includes e-compressor controllers and e-pump controllers for PMSM / BLDC motors. Parameters below follow the company brochure. High-voltage compressor controller rated voltage is written as <span data-hv-voltage>350V, 800V</span>.</p>
+        <h1>Products and services</h1>
+        <p>Product lines include low-voltage e-pump / BLDC controllers, low-voltage PMSM controllers, and high-voltage compressor controllers. Software services include custom development and AUTOSAR basic software / MCAL. Parameters below follow the company brochure. High-voltage compressor controller rated voltage is written as <span data-hv-voltage>350V, 800V</span>.</p>
       </div>
     </section>
     <section class="section">
       <div class="wrap">
-        <article class="product-block">
-          <h2>E-pump / low-voltage high-power sensorless BLDC</h2>
+        <article class="product-block" id="epump">
+          <h2>Low-voltage e-pump / BLDC</h2>
           <p>Used to control sensorless low-voltage high-power BLDC motors. This inverter can control two BLDC motors at one time.</p>
           <div class="table-wrap">
             <table>
@@ -73,9 +74,9 @@
           </ul>
         </article>
 
-        <article class="product-block">
-          <h2>Low-voltage low-power sensorless PMSM</h2>
-          <p>Used for sensorless PMSM motor control.</p>
+        <article class="product-block" id="pmsm">
+          <h2>Low-voltage PMSM</h2>
+          <p>Low-voltage low-power sensorless PMSM control, and low-voltage mid-power sensored PMSM control.</p>
           <div class="table-wrap">
             <table>
               <thead>
@@ -87,23 +88,6 @@
                   <td data-label="Usage">Low-voltage low-power sensorless PMSM control.</td>
                   <td data-label="Parameters">Rated voltage: 12V (9–16V)<br>Maximum current: 10A<br>Temperature: -40 ~ 85℃<br>Communication: PWM, Modbus (RS485, CAN)<br>Diagnostics: over current, over voltage, etc.<br>Additional: calibration, OTA</td>
                 </tr>
-              </tbody>
-            </table>
-          </div>
-          <ul class="legend">
-            <li>Model code: s = 0 sensorless; c = 1 PWM, 3 CAN.</li>
-          </ul>
-        </article>
-
-        <article class="product-block">
-          <h2>Low-voltage mid-power sensored PMSM</h2>
-          <p>Used for PMSM motor control with sensors, including field-weakening capability.</p>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr><th>Model</th><th>Usage</th><th>Parameters</th></tr>
-              </thead>
-              <tbody>
                 <tr>
                   <td class="model" data-label="Model">Z33_12301Psc<br>Z33_24301Psc</td>
                   <td data-label="Usage">Low-voltage mid-power sensored PMSM; field weakening.</td>
@@ -113,12 +97,13 @@
             </table>
           </div>
           <ul class="legend">
-            <li>Model code: s = 1 MR, 2 Hall; c = 1 PWM, 3 CAN.</li>
+            <li>Sensorless model code: s = 0 sensorless; c = 1 PWM, 3 CAN.</li>
+            <li>Sensored model code: s = 1 MR, 2 Hall; c = 1 PWM, 3 CAN.</li>
           </ul>
         </article>
 
-        <article class="product-block">
-          <h2>E-compressor / high-voltage high-power sensorless PMSM</h2>
+        <article class="product-block" id="compressor">
+          <h2>High-voltage compressor controller</h2>
           <p>High-voltage sensorless PMSM motor control, such as an e-compressor for an EV.</p>
           <div class="table-wrap">
             <table>
@@ -140,6 +125,41 @@
         </article>
       </div>
     </section>
+    <section class="section section-alt" id="software">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Software services</p>
+          <h2>Custom development and AUTOSAR basic software</h2>
+          <p>Software services include custom software development and AUTOSAR basic software development. Cases below are described by application.</p>
+        </div>
+        <h3>Custom software development</h3>
+        <ol class="case-list">
+          <li>
+            <h3>Multifunction switch module</h3>
+            <p>Developed UDS diagnostics and a bootloader for a multifunction steering-wheel switch module.</p>
+          </li>
+          <li>
+            <h3>A/C compressor controller</h3>
+            <p>Developed UDS diagnostics and a bootloader for an automotive A/C compressor.</p>
+          </li>
+          <li>
+            <h3>A/C compressor controller</h3>
+            <p>Developed UDS diagnostics and a bootloader for another automotive A/C compressor project.</p>
+          </li>
+        </ol>
+        <h3 class="software-subhead">AUTOSAR basic software / MCAL</h3>
+        <ol class="case-list">
+          <li>
+            <h3>Compressor controller MCAL</h3>
+            <p>Developed an MCAL package for S32K146, used on a compressor controller.</p>
+          </li>
+          <li>
+            <h3>HVAC controller MCAL</h3>
+            <p>Developed an MCAL package for ChipON KF32A140, used on an HVAC black-box controller.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
   </main>
   <footer class="site-footer">
     <div class="wrap footer-grid">
@@ -152,7 +172,7 @@
       </div>
       <div>
         <h2>Navigate</h2>
-        <p class="footer-links"><a href="index.html">Home</a><a href="about.html">Company</a><a href="products.html">Products</a><a href="software.html">Software</a><a href="contact.html">Contact</a></p>
+        <p class="footer-links"><a href="index.html">Home</a><a href="about.html">About</a><a href="products.html">Products</a><a href="culture.html">Culture</a><a href="contact.html">Contact</a></p>
       </div>
       <div>
         <h2>Contact</h2>

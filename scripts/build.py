@@ -16,16 +16,16 @@ HV_VOLTAGE = "350V, 800V"
 NAV = {
     "zh": [
         ("index.html", "首页"),
-        ("about.html", "公司介绍"),
+        ("about.html", "关于我们"),
         ("products.html", "产品"),
-        ("software.html", "软件服务"),
+        ("culture.html", "企业文化"),
         ("contact.html", "联系我们"),
     ],
     "en": [
         ("index.html", "Home"),
-        ("about.html", "Company"),
+        ("about.html", "About"),
         ("products.html", "Products"),
-        ("software.html", "Software"),
+        ("culture.html", "Culture"),
         ("contact.html", "Contact"),
     ],
 }
@@ -44,8 +44,9 @@ COPY = {
         "phone": "17302508923",
         "person": "彭龙",
         "rights": "南京致佑源科技有限公司",
+        "draft": "内部审阅稿 · 内容待市场负责人确认",
         "home_title": "致佑源 LOSTECH｜电机控制器与汽车电子软件",
-        "home_desc": "南京致佑源科技有限公司提供电动压缩机、电动泵及 PMSM / BLDC 电机控制器，以及定制软件与 AUTOSAR 基础软件开发。",
+        "home_desc": "南京致佑源科技有限公司提供电动压缩机、电动泵电机控制器，以及定制软件与 AUTOSAR 基础软件开发。",
     },
     "en": {
         "lang": "en",
@@ -60,8 +61,9 @@ COPY = {
         "phone": "17302508923",
         "person": "Peng Long",
         "rights": "Nanjing LOSTECH Technology Co., Ltd.",
+        "draft": "Internal review draft · Content pending marketing confirmation",
         "home_title": "LOSTECH | Motor controllers and automotive software",
-        "home_desc": "Nanjing LOSTECH develops motor controllers for e-compressors, e-pumps and PMSM / BLDC motors, plus custom software and AUTOSAR basic software.",
+        "home_desc": "Nanjing LOSTECH develops motor controllers for e-compressors and e-pumps, plus custom software and AUTOSAR basic software.",
     },
 }
 
@@ -93,11 +95,11 @@ def header(lang: str, current: str) -> str:
     en_href = page_href(lang, current, "en")
     zh_cur = ' aria-current="true"' if lang == "zh" else ""
     en_cur = ' aria-current="true"' if lang == "en" else ""
-    home = "index.html"
     return f"""  <a class="skip-link" href="#main">{t["skip"]}</a>
+  <div class="draft-banner">{t["draft"]}</div>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="{home}">
+      <a class="brand" href="index.html">
         <img class="brand-mark" src="{p}assets/img/logo-light.svg" width="48" height="48" alt="">
         <span class="brand-text">
           <span class="brand-cn">{t["brand_cn"]}</span>
@@ -185,17 +187,47 @@ def layout(lang: str, current: str, title: str, description: str, body: str) -> 
 """
 
 
+def contact_dl(lang: str) -> str:
+    t = COPY[lang]
+    if lang == "zh":
+        return f"""          <dl>
+            <dt>公司</dt>
+            <dd>南京致佑源科技有限公司</dd>
+            <dt>地址</dt>
+            <dd>{t["address"]}</dd>
+            <dt>邮箱</dt>
+            <dd><a href="mailto:{t["email"]}">{t["email"]}</a></dd>
+            <dt>电话</dt>
+            <dd><a href="tel:{t["phone"]}">{t["phone"]}</a></dd>
+            <dt>联系人</dt>
+            <dd>{t["person"]}</dd>
+          </dl>"""
+    return f"""          <dl>
+            <dt>Company</dt>
+            <dd>Nanjing LOSTECH Technology Co., Ltd.</dd>
+            <dt>Address</dt>
+            <dd>{t["address"]}</dd>
+            <dt>Email</dt>
+            <dd><a href="mailto:{t["email"]}">{t["email"]}</a></dd>
+            <dt>Phone</dt>
+            <dd><a href="tel:{t["phone"]}">{t["phone"]}</a></dd>
+            <dt>Contact</dt>
+            <dd>{t["person"]}</dd>
+          </dl>"""
+
+
 def home(lang: str) -> str:
+    t = COPY[lang]
     if lang == "zh":
         body = f"""    <section class="hero">
       <div class="wrap hero-grid">
         <div>
           <p class="eyebrow">南京 · 雨花台</p>
           <h1>电机控制器与汽车电子软件</h1>
-          <p class="lead">南京致佑源科技有限公司成立于 2020 年，面向电动压缩机、电动泵以及 PMSM / BLDC 电机提供控制器产品，并提供软件定制开发与 AUTOSAR 基础软件 / MCAL 开发服务。</p>
+          <p class="lead">南京致佑源科技有限公司面向电动压缩机、电动泵提供电机控制器，并提供软件定制开发与 AUTOSAR 基础软件 / MCAL 开发服务。</p>
           <div class="btn-row">
             <a class="btn btn-primary" href="products.html">查看产品</a>
-            <a class="btn btn-secondary" href="contact.html">联系我们</a>
+            <a class="btn btn-secondary" href="about.html">关于我们</a>
           </div>
         </div>
         <div class="hero-logo">
@@ -204,33 +236,50 @@ def home(lang: str) -> str:
       </div>
     </section>
     <section class="section">
-      <div class="wrap">
-        <div class="stats">
-          <div class="stat"><strong>2020</strong><span>公司成立</span></div>
-          <div class="stat"><strong>约 30</strong><span>团队人数</span></div>
-          <div class="stat"><strong>20</strong><span>软件人员</span></div>
-          <div class="stat"><strong>2</strong><span>硬件人员</span></div>
+      <div class="wrap grid-2">
+        <div class="prose">
+          <p class="eyebrow">公司简介</p>
+          <h2>关于致佑源</h2>
+          <p>公司位于南京市雨花台，成立于 2020 年。主营业务包括电机控制器与软件服务。电机控制器覆盖电动压缩机控制器与电动泵控制器；软件服务包括软件定制开发与 AUTOSAR 基础软件开发。</p>
+          <p><a href="about.html">阅读公司简介</a></p>
         </div>
+        <article class="card">
+          <p class="kicker">成立时间</p>
+          <h3>2020 年</h3>
+          <p>公司位于六朝古都南京市雨花台。</p>
+        </article>
       </div>
     </section>
     <section class="section section-alt">
       <div class="wrap">
         <div class="section-head">
-          <h2>主营业务</h2>
-          <p>围绕电机驱动与汽车电子软件，提供控制器产品和工程开发服务。</p>
+          <h2>产品与服务</h2>
+          <p>按产品线与应用进入对应内容。</p>
         </div>
         <div class="grid-2">
           <article class="card">
-            <p class="kicker">电机控制器</p>
-            <h3>电动压缩机与电动泵控制器</h3>
-            <p>产品覆盖高压电动压缩机控制器，以及低压电动泵、PMSM 与 BLDC 电机控制器。支持 PWM、LIN、CAN、RS485 等接口，并提供过流、过压诊断，以及标定与 OTA。</p>
-            <p><a href="products.html">查看型号与参数</a></p>
+            <p class="kicker">产品线</p>
+            <h3>低压电动泵 / BLDC 控制器</h3>
+            <p>适用于低压大功率无感 BLDC 电机，可同时驱动 2 个无感 BLDC 电机。</p>
+            <p><a href="products.html#epump">查看型号参数</a></p>
+          </article>
+          <article class="card">
+            <p class="kicker">产品线</p>
+            <h3>低压 PMSM 控制器</h3>
+            <p>覆盖低压小功率无感 PMSM，以及低压中功率有感 PMSM 控制器。</p>
+            <p><a href="products.html#pmsm">查看型号参数</a></p>
+          </article>
+          <article class="card">
+            <p class="kicker">产品线</p>
+            <h3>高压压缩机控制器</h3>
+            <p>高压大功率无感 PMSM 电机控制。额定工作电压 <span data-hv-voltage>{HV_VOLTAGE}</span>。</p>
+            <p><a href="products.html#compressor">查看型号参数</a></p>
           </article>
           <article class="card">
             <p class="kicker">软件服务</p>
-            <h3>定制开发与基础软件</h3>
-            <p>提供软件定制开发，以及 AUTOSAR 基础软件 / MCAL 开发。项目案例按应用描述，包括诊断与 Bootloader，以及芯片 MCAL 软件包。</p>
-            <p><a href="software.html">了解软件服务</a></p>
+            <h3>定制开发与 AUTOSAR 基础软件</h3>
+            <p>软件定制开发，以及 AUTOSAR 基础软件 / MCAL 开发。案例按应用描述。</p>
+            <p><a href="products.html#software">查看软件服务</a></p>
           </article>
         </div>
       </div>
@@ -238,46 +287,55 @@ def home(lang: str) -> str:
     <section class="section">
       <div class="wrap">
         <div class="section-head">
-          <h2>产品系列</h2>
-          <p>以下系列与参数来自公司介绍材料。</p>
+          <p class="eyebrow">企业文化</p>
+          <h2>使命 · 愿景 · 核心价值观</h2>
+          <p>企业文化正式表述尚未由公司提供。以下为内部审阅占位，不作为对外口径。</p>
         </div>
-        <div class="grid-2">
-          <article class="card">
-            <h3>高压电动压缩机控制器</h3>
-            <p>高压大功率无感 PMSM 电机控制，适用于电动汽车电动压缩机等应用。额定工作电压 <span data-hv-voltage>{HV_VOLTAGE}</span>。</p>
+        <div class="grid-3">
+          <article class="placeholder-card">
+            <p class="placeholder-label">待公司提供</p>
+            <h3>使命</h3>
+            <p>待公司提供使命表述。</p>
           </article>
-          <article class="card">
-            <h3>低压电动泵 / BLDC 控制器</h3>
-            <p>适用于低压大功率无感 BLDC 电机，可同时驱动 2 个无感 BLDC 电机。额定工作电压 24V（18~26V）。</p>
+          <article class="placeholder-card">
+            <p class="placeholder-label">待公司提供</p>
+            <h3>愿景</h3>
+            <p>待公司提供愿景表述。</p>
           </article>
-          <article class="card">
-            <h3>低压小功率无感 PMSM 控制器</h3>
-            <p>用于低压小功率无感 PMSM 电机控制。额定工作电压 12V（9~16V），最高工作电流 10A。</p>
-          </article>
-          <article class="card">
-            <h3>低压中功率有感 PMSM 控制器</h3>
-            <p>用于有感 PMSM 电机控制，具备弱磁能力。额定工作电压 12V（9~16V）与 24V（18~26V）。</p>
+          <article class="placeholder-card">
+            <p class="placeholder-label">待公司提供</p>
+            <h3>核心价值观</h3>
+            <p>待公司提供核心价值观及简要说明。</p>
           </article>
         </div>
+        <p class="section-more"><a href="culture.html">查看企业文化草稿</a></p>
+      </div>
+    </section>
+    <section class="section section-alt">
+      <div class="wrap contact-grid">
+        <article class="contact-card">
+          <p class="eyebrow">联系我们</p>
+          <h2>地址与联系方式</h2>
+{contact_dl(lang)}
+        </article>
+        <article class="contact-card">
+          <h2>业务沟通</h2>
+          <p>如需了解电机控制器型号参数，或软件定制开发、AUTOSAR 基础软件 / MCAL 开发，请通过邮箱或电话联系。</p>
+          <p><a class="btn btn-primary" href="contact.html">前往联系页</a></p>
+        </article>
       </div>
     </section>"""
-        return layout(
-            lang,
-            "index.html",
-            COPY[lang]["home_title"],
-            COPY[lang]["home_desc"],
-            body,
-        )
+        return layout(lang, "index.html", t["home_title"], t["home_desc"], body)
 
     body = f"""    <section class="hero">
       <div class="wrap hero-grid">
         <div>
           <p class="eyebrow">Nanjing · Yuhuatai</p>
           <h1>Motor controllers and automotive software</h1>
-          <p class="lead">Founded in 2020 in Nanjing, LOSTECH supplies controllers for e-compressors, e-pumps and PMSM / BLDC motors, and provides custom software development plus AUTOSAR basic software / MCAL development.</p>
+          <p class="lead">Nanjing LOSTECH Technology Co., Ltd. supplies motor controllers for e-compressors and e-pumps, and provides custom software development plus AUTOSAR basic software / MCAL development.</p>
           <div class="btn-row">
             <a class="btn btn-primary" href="products.html">View products</a>
-            <a class="btn btn-secondary" href="contact.html">Contact us</a>
+            <a class="btn btn-secondary" href="about.html">About us</a>
           </div>
         </div>
         <div class="hero-logo">
@@ -286,33 +344,50 @@ def home(lang: str) -> str:
       </div>
     </section>
     <section class="section">
-      <div class="wrap">
-        <div class="stats">
-          <div class="stat"><strong>2020</strong><span>Year founded</span></div>
-          <div class="stat"><strong>~30</strong><span>Team members</span></div>
-          <div class="stat"><strong>20</strong><span>Software engineers</span></div>
-          <div class="stat"><strong>2</strong><span>Hardware engineers</span></div>
+      <div class="wrap grid-2">
+        <div class="prose">
+          <p class="eyebrow">Company profile</p>
+          <h2>About LOSTECH</h2>
+          <p>The company is located in Yuhuatai, Nanjing, and was founded in 2020. Its business covers motor controllers and software services. Motor controllers include e-compressor controllers and e-pump controllers. Software services include custom software development and AUTOSAR basic software development.</p>
+          <p><a href="about.html">Read the company profile</a></p>
         </div>
+        <article class="card">
+          <p class="kicker">Founded</p>
+          <h3>2020</h3>
+          <p>Based in Yuhuatai, Nanjing.</p>
+        </article>
       </div>
     </section>
     <section class="section section-alt">
       <div class="wrap">
         <div class="section-head">
-          <h2>What we do</h2>
-          <p>Motor drive products and automotive software engineering.</p>
+          <h2>Products and services</h2>
+          <p>Enter by product line and application.</p>
         </div>
         <div class="grid-2">
           <article class="card">
-            <p class="kicker">Motor controllers</p>
-            <h3>E-compressor and e-pump controllers</h3>
-            <p>The product line covers high-voltage e-compressor controllers and low-voltage controllers for e-pumps, PMSM and BLDC motors. Interfaces include PWM, LIN, CAN and RS485, with over-current and over-voltage diagnostics, calibration and OTA.</p>
-            <p><a href="products.html">See models and parameters</a></p>
+            <p class="kicker">Product line</p>
+            <h3>Low-voltage e-pump / BLDC controllers</h3>
+            <p>For low-voltage, high-power sensorless BLDC motors. One inverter can drive two sensorless BLDC motors.</p>
+            <p><a href="products.html#epump">See model parameters</a></p>
+          </article>
+          <article class="card">
+            <p class="kicker">Product line</p>
+            <h3>Low-voltage PMSM controllers</h3>
+            <p>Low-voltage low-power sensorless PMSM controllers, and low-voltage mid-power sensored PMSM controllers.</p>
+            <p><a href="products.html#pmsm">See model parameters</a></p>
+          </article>
+          <article class="card">
+            <p class="kicker">Product line</p>
+            <h3>High-voltage compressor controllers</h3>
+            <p>High-voltage, high-power sensorless PMSM control. Rated voltage <span data-hv-voltage>{HV_VOLTAGE}</span>.</p>
+            <p><a href="products.html#compressor">See model parameters</a></p>
           </article>
           <article class="card">
             <p class="kicker">Software services</p>
-            <h3>Custom development and basic software</h3>
-            <p>Custom software development and AUTOSAR basic software / MCAL development. Project cases are described by application, including diagnostics and bootloader work, and MCU MCAL packages.</p>
-            <p><a href="software.html">Software services</a></p>
+            <h3>Custom development and AUTOSAR basic software</h3>
+            <p>Custom software development and AUTOSAR basic software / MCAL development. Cases are described by application.</p>
+            <p><a href="products.html#software">See software services</a></p>
           </article>
         </div>
       </div>
@@ -320,116 +395,152 @@ def home(lang: str) -> str:
     <section class="section">
       <div class="wrap">
         <div class="section-head">
-          <h2>Product families</h2>
-          <p>Series and parameters below follow the company brochure.</p>
+          <p class="eyebrow">Culture</p>
+          <h2>Mission · Vision · Core values</h2>
+          <p>Official culture wording has not been provided. The text below is an internal placeholder and is not approved external copy.</p>
         </div>
-        <div class="grid-2">
-          <article class="card">
-            <h3>High-voltage e-compressor controller</h3>
-            <p>High-voltage, high-power sensorless PMSM control, used for applications such as EV e-compressors. Rated voltage <span data-hv-voltage>{HV_VOLTAGE}</span>.</p>
+        <div class="grid-3">
+          <article class="placeholder-card">
+            <p class="placeholder-label">To be provided</p>
+            <h3>Mission</h3>
+            <p>Mission wording to be provided by the company.</p>
           </article>
-          <article class="card">
-            <h3>Low-voltage e-pump / BLDC controller</h3>
-            <p>For low-voltage, high-power sensorless BLDC motors. One inverter can drive two sensorless BLDC motors. Rated voltage 24V (18–26V).</p>
+          <article class="placeholder-card">
+            <p class="placeholder-label">To be provided</p>
+            <h3>Vision</h3>
+            <p>Vision wording to be provided by the company.</p>
           </article>
-          <article class="card">
-            <h3>Low-voltage low-power sensorless PMSM controller</h3>
-            <p>For low-voltage, low-power sensorless PMSM motors. Rated voltage 12V (9–16V), maximum current 10A.</p>
-          </article>
-          <article class="card">
-            <h3>Low-voltage mid-power sensored PMSM controller</h3>
-            <p>For PMSM control with sensors, including field-weakening capability. Rated voltage 12V (9–16V) and 24V (18–26V).</p>
+          <article class="placeholder-card">
+            <p class="placeholder-label">To be provided</p>
+            <h3>Core values</h3>
+            <p>Core values and short explanations to be provided by the company.</p>
           </article>
         </div>
+        <p class="section-more"><a href="culture.html">View the culture draft</a></p>
+      </div>
+    </section>
+    <section class="section section-alt">
+      <div class="wrap contact-grid">
+        <article class="contact-card">
+          <p class="eyebrow">Contact</p>
+          <h2>Address and contact details</h2>
+{contact_dl(lang)}
+        </article>
+        <article class="contact-card">
+          <h2>Project enquiries</h2>
+          <p>For motor controller parameters, custom software development, or AUTOSAR basic software / MCAL development, please contact us by email or phone.</p>
+          <p><a class="btn btn-primary" href="contact.html">Go to contact</a></p>
+        </article>
       </div>
     </section>"""
-    return layout(lang, "index.html", COPY[lang]["home_title"], COPY[lang]["home_desc"], body)
+    return layout(lang, "index.html", t["home_title"], t["home_desc"], body)
 
 
 def about(lang: str) -> str:
+    t = COPY[lang]
     if lang == "zh":
-        title = "公司介绍｜致佑源 LOSTECH"
-        desc = "南京致佑源科技有限公司位于南京市雨花台，成立于 2020 年，团队约 30 人。"
-        body = """    <section class="page-hero">
+        title = "关于我们｜致佑源 LOSTECH"
+        desc = "南京致佑源科技有限公司位于南京市雨花台，成立于 2020 年，从事电机控制器与软件服务。"
+        body = f"""    <section class="page-hero">
       <div class="wrap">
-        <p class="eyebrow">公司介绍</p>
-        <h1>南京致佑源科技有限公司</h1>
-        <p>公司位于六朝古都南京市雨花台，成立于 2020 年。品牌中文名致佑源，英文名 LOSTECH。</p>
+        <p class="eyebrow">关于我们</p>
+        <h1>公司简介</h1>
+        <p>南京致佑源科技有限公司。品牌中文名致佑源，英文名 LOSTECH。</p>
       </div>
     </section>
     <section class="section">
-      <div class="wrap grid-2">
-        <div class="prose">
-          <h2>基本信息</h2>
-          <p>南京致佑源科技有限公司主要从事电机控制器产品与软件技术服务。电机控制器覆盖电动压缩机控制器与电动泵控制器；软件服务包括软件定制开发与 AUTOSAR 基础软件开发。</p>
-          <p>公司现有约 30 人，其中软件人员 20 位，硬件人员 2 位。开发人员均为本科以上学历。</p>
-        </div>
-        <div class="stats" style="grid-template-columns:1fr 1fr;">
-          <div class="stat"><strong>2020</strong><span>成立年份</span></div>
-          <div class="stat"><strong>南京雨花台</strong><span>公司所在地</span></div>
-          <div class="stat"><strong>约 30</strong><span>团队人数</span></div>
-          <div class="stat"><strong>20 / 2</strong><span>软件人员 / 硬件人员</span></div>
-        </div>
+      <div class="wrap prose">
+        <h2>基本信息</h2>
+        <p>公司位于六朝古都南京市雨花台，成立于 2020 年。</p>
+        <p>主营业务包括电机控制器与软件服务。电机控制器覆盖电动压缩机控制器与电动泵控制器。软件服务包括软件定制开发与 AUTOSAR 基础软件开发。</p>
+        <p>产品面向 PMSM / BLDC 电机控制应用，软件服务按控制器应用提供诊断、Bootloader 与芯片基础软件开发。</p>
       </div>
     </section>
     <section class="section section-alt">
       <div class="wrap">
         <div class="section-head">
-          <h2>组织设置</h2>
-          <p>公司介绍材料中的部门设置如下。</p>
+          <h2>业务范围</h2>
         </div>
-        <div class="org">
-          <div><strong>总经理</strong>段正宇</div>
-          <div><strong>电机开发部</strong>电机控制器开发</div>
-          <div><strong>软件服务部</strong>软件开发</div>
-          <div><strong>管理部</strong>综合管理</div>
-          <div><strong>采购部</strong>采购</div>
-          <div><strong>运营部</strong>运营</div>
-          <div><strong>质保部</strong>质量保证</div>
+        <div class="grid-2">
+          <article class="card">
+            <p class="kicker">电机控制器</p>
+            <h3>电动压缩机与电动泵</h3>
+            <p>提供电动压缩机控制器与电动泵控制器，覆盖高压压缩机控制器，以及低压电动泵、PMSM 与 BLDC 控制器。</p>
+            <p><a href="products.html">查看产品</a></p>
+          </article>
+          <article class="card">
+            <p class="kicker">软件服务</p>
+            <h3>定制开发与基础软件</h3>
+            <p>提供软件定制开发与 AUTOSAR 基础软件开发，包括诊断与 Bootloader，以及芯片 MCAL 软件包。</p>
+            <p><a href="products.html#software">查看软件服务</a></p>
+          </article>
         </div>
+      </div>
+    </section>
+    <section class="section">
+      <div class="wrap contact-grid">
+        <article class="contact-card">
+          <h2>联系方式</h2>
+{contact_dl(lang)}
+        </article>
+        <article class="contact-card">
+          <h2>来访与函询</h2>
+          <p>欢迎通过地址、邮箱或电话联系。详细沟通方式见联系我们页面。</p>
+          <p><a class="btn btn-primary" href="contact.html">联系我们</a></p>
+        </article>
       </div>
     </section>"""
         return layout(lang, "about.html", title, desc, body)
 
-    title = "Company | LOSTECH"
+    title = "About | LOSTECH"
     desc = "Nanjing LOSTECH Technology Co., Ltd. is based in Yuhuatai, Nanjing, and was founded in 2020."
-    body = """    <section class="page-hero">
+    body = f"""    <section class="page-hero">
       <div class="wrap">
-        <p class="eyebrow">Company</p>
-        <h1>Nanjing LOSTECH Technology Co., Ltd.</h1>
-        <p>The company is located in Yuhuatai, Nanjing, and was founded in 2020. The Chinese brand name is 致佑源; the English brand name is LOSTECH.</p>
+        <p class="eyebrow">About</p>
+        <h1>Company profile</h1>
+        <p>Nanjing LOSTECH Technology Co., Ltd. The Chinese brand name is 致佑源; the English brand name is LOSTECH.</p>
       </div>
     </section>
     <section class="section">
-      <div class="wrap grid-2">
-        <div class="prose">
-          <h2>Overview</h2>
-          <p>Nanjing LOSTECH Technology Co., Ltd. works on motor controller products and software services. Motor controllers cover e-compressor controllers and e-pump controllers. Software services include custom software development and AUTOSAR basic software development.</p>
-          <p>The team has about 30 people, including 20 software engineers and 2 hardware engineers. Development staff hold a bachelor’s degree or above.</p>
-        </div>
-        <div class="stats" style="grid-template-columns:1fr 1fr;">
-          <div class="stat"><strong>2020</strong><span>Founded</span></div>
-          <div class="stat"><strong>Nanjing</strong><span>Yuhuatai District</span></div>
-          <div class="stat"><strong>~30</strong><span>Team members</span></div>
-          <div class="stat"><strong>20 / 2</strong><span>Software / hardware engineers</span></div>
-        </div>
+      <div class="wrap prose">
+        <h2>Overview</h2>
+        <p>The company is located in Yuhuatai, Nanjing, and was founded in 2020.</p>
+        <p>Its business covers motor controllers and software services. Motor controllers include e-compressor controllers and e-pump controllers. Software services include custom software development and AUTOSAR basic software development.</p>
+        <p>Products serve PMSM / BLDC motor control applications. Software services cover diagnostics, bootloader work, and MCU basic software by controller application.</p>
       </div>
     </section>
     <section class="section section-alt">
       <div class="wrap">
         <div class="section-head">
-          <h2>Organization</h2>
-          <p>Departments listed in the company brochure.</p>
+          <h2>Business scope</h2>
         </div>
-        <div class="org">
-          <div><strong>General manager</strong>Duan Zhengyu</div>
-          <div><strong>Motor inverter</strong>Controller development</div>
-          <div><strong>Software</strong>Software development</div>
-          <div><strong>Management</strong>Administration</div>
-          <div><strong>Purchase</strong>Procurement</div>
-          <div><strong>Factory / operations</strong>Operations</div>
-          <div><strong>Quality</strong>Quality assurance</div>
+        <div class="grid-2">
+          <article class="card">
+            <p class="kicker">Motor controllers</p>
+            <h3>E-compressors and e-pumps</h3>
+            <p>E-compressor controllers and e-pump controllers, including high-voltage compressor controllers and low-voltage controllers for e-pumps, PMSM and BLDC motors.</p>
+            <p><a href="products.html">View products</a></p>
+          </article>
+          <article class="card">
+            <p class="kicker">Software services</p>
+            <h3>Custom development and basic software</h3>
+            <p>Custom software development and AUTOSAR basic software development, including diagnostics, bootloader modules, and MCU MCAL packages.</p>
+            <p><a href="products.html#software">View software services</a></p>
+          </article>
         </div>
+      </div>
+    </section>
+    <section class="section">
+      <div class="wrap contact-grid">
+        <article class="contact-card">
+          <h2>Contact details</h2>
+{contact_dl(lang)}
+        </article>
+        <article class="contact-card">
+          <h2>Enquiries</h2>
+          <p>Please contact us by address, email or phone. Full details are on the contact page.</p>
+          <p><a class="btn btn-primary" href="contact.html">Contact us</a></p>
+        </article>
       </div>
     </section>"""
     return layout(lang, "about.html", title, desc, body)
@@ -438,18 +549,18 @@ def about(lang: str) -> str:
 def products(lang: str) -> str:
     if lang == "zh":
         title = "产品｜致佑源 LOSTECH 电机控制器"
-        desc = "致佑源电机控制器型号与参数，覆盖电动压缩机、电动泵、PMSM 与 BLDC 应用。"
+        desc = "致佑源电机控制器型号与参数，覆盖低压电动泵、低压 PMSM 与高压压缩机控制器，以及软件服务。"
         body = f"""    <section class="page-hero">
       <div class="wrap">
         <p class="eyebrow">产品</p>
-        <h1>电机控制器</h1>
-        <p>产品包括电动压缩机控制器与电动泵控制器，面向 PMSM / BLDC 电机。下表参数摘自公司介绍材料。高压压缩机控制器额定工作电压按材料写作 <span data-hv-voltage>{HV_VOLTAGE}</span>。</p>
+        <h1>产品与服务</h1>
+        <p>产品线包括低压电动泵 / BLDC 控制器、低压 PMSM 控制器与高压压缩机控制器。软件服务包括定制开发与 AUTOSAR 基础软件 / MCAL。下表参数摘自公司介绍材料。高压压缩机控制器额定工作电压按材料写作 <span data-hv-voltage>{HV_VOLTAGE}</span>。</p>
       </div>
     </section>
     <section class="section">
       <div class="wrap">
-        <article class="product-block">
-          <h2>电动泵 / 低压大功率无感 BLDC</h2>
+        <article class="product-block" id="epump">
+          <h2>低压电动泵 / BLDC</h2>
           <p>适用于低压大功率无感 BLDC 电机，可同时驱动 2 个无感 BLDC 电机。</p>
           <div class="table-wrap">
             <table>
@@ -470,9 +581,9 @@ def products(lang: str) -> str:
           </ul>
         </article>
 
-        <article class="product-block">
-          <h2>低压小功率无感 PMSM</h2>
-          <p>用于低压小功率无感 PMSM 电机控制。</p>
+        <article class="product-block" id="pmsm">
+          <h2>低压 PMSM</h2>
+          <p>低压小功率无感 PMSM 电机控制，以及低压中功率有感 PMSM 电机控制。</p>
           <div class="table-wrap">
             <table>
               <thead>
@@ -484,23 +595,6 @@ def products(lang: str) -> str:
                   <td data-label="特点">低压小功率无感 PMSM 电机控制。</td>
                   <td data-label="参数">额定工作电压：12V（9~16V）<br>最高工作电流：10A<br>工作温度：-40 ~ 85℃<br>控制接口：PWM、Modbus（RS485，CAN）<br>诊断功能：过流、过压等<br>其他功能：标定、在线更新 OTA</td>
                 </tr>
-              </tbody>
-            </table>
-          </div>
-          <ul class="legend">
-            <li>型号说明：s = 0 无感；c = 1 PWM，3 CAN。</li>
-          </ul>
-        </article>
-
-        <article class="product-block">
-          <h2>低压中功率有感 PMSM</h2>
-          <p>用于有感 PMSM 电机控制，具备弱磁能力。</p>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr><th>型号</th><th>特点</th><th>参数</th></tr>
-              </thead>
-              <tbody>
                 <tr>
                   <td class="model" data-label="型号">Z33_12301Psc<br>Z33_24301Psc</td>
                   <td data-label="特点">低压中功率有感 PMSM 电机；弱磁能力。</td>
@@ -510,12 +604,13 @@ def products(lang: str) -> str:
             </table>
           </div>
           <ul class="legend">
-            <li>型号说明：s = 1 MR，2 霍尔；c = 1 PWM，3 CAN。</li>
+            <li>无感型号说明：s = 0 无感；c = 1 PWM，3 CAN。</li>
+            <li>有感型号说明：s = 1 MR，2 霍尔；c = 1 PWM，3 CAN。</li>
           </ul>
         </article>
 
-        <article class="product-block">
-          <h2>电动压缩机 / 高压大功率无感 PMSM</h2>
+        <article class="product-block" id="compressor">
+          <h2>高压压缩机控制器</h2>
           <p>高压大功率无感 PMSM 电机控制，应用于电动汽车电动压缩机等场景。</p>
           <div class="table-wrap">
             <table>
@@ -536,22 +631,57 @@ def products(lang: str) -> str:
           </ul>
         </article>
       </div>
+    </section>
+    <section class="section section-alt" id="software">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">软件服务</p>
+          <h2>定制开发与 AUTOSAR 基础软件</h2>
+          <p>软件服务包括软件定制开发与 AUTOSAR 基础软件开发。以下案例按应用描述。</p>
+        </div>
+        <h3>软件定制开发</h3>
+        <ol class="case-list">
+          <li>
+            <h3>组合开关模块</h3>
+            <p>开发 UDS 诊断与 Bootloader 模块，应用于组合开关模块。</p>
+          </li>
+          <li>
+            <h3>空调压缩机控制器</h3>
+            <p>开发 UDS 诊断与 Bootloader 模块，应用于空调压缩机。</p>
+          </li>
+          <li>
+            <h3>空调压缩机控制器</h3>
+            <p>开发 UDS 诊断与 Bootloader 模块，应用于另一空调压缩机项目。</p>
+          </li>
+        </ol>
+        <h3 class="software-subhead">AUTOSAR 基础软件 / MCAL</h3>
+        <ol class="case-list">
+          <li>
+            <h3>压缩机控制器 MCAL</h3>
+            <p>开发 S32K146 芯片的 MCAL 软件包，应用于压缩机控制器。</p>
+          </li>
+          <li>
+            <h3>空调控制器 MCAL</h3>
+            <p>开发芯旺微 KF32A140 芯片的 MCAL 软件包，应用于空调黑盒子控制器。</p>
+          </li>
+        </ol>
+      </div>
     </section>"""
         return layout(lang, "products.html", title, desc, body)
 
     title = "Products | LOSTECH motor controllers"
-    desc = "LOSTECH motor controller models and parameters for e-compressors, e-pumps, PMSM and BLDC applications."
+    desc = "LOSTECH motor controller models and parameters for low-voltage e-pumps, low-voltage PMSM, high-voltage compressor controllers, and software services."
     body = f"""    <section class="page-hero">
       <div class="wrap">
         <p class="eyebrow">Products</p>
-        <h1>Motor controllers</h1>
-        <p>The line includes e-compressor controllers and e-pump controllers for PMSM / BLDC motors. Parameters below follow the company brochure. High-voltage compressor controller rated voltage is written as <span data-hv-voltage>{HV_VOLTAGE}</span>.</p>
+        <h1>Products and services</h1>
+        <p>Product lines include low-voltage e-pump / BLDC controllers, low-voltage PMSM controllers, and high-voltage compressor controllers. Software services include custom development and AUTOSAR basic software / MCAL. Parameters below follow the company brochure. High-voltage compressor controller rated voltage is written as <span data-hv-voltage>{HV_VOLTAGE}</span>.</p>
       </div>
     </section>
     <section class="section">
       <div class="wrap">
-        <article class="product-block">
-          <h2>E-pump / low-voltage high-power sensorless BLDC</h2>
+        <article class="product-block" id="epump">
+          <h2>Low-voltage e-pump / BLDC</h2>
           <p>Used to control sensorless low-voltage high-power BLDC motors. This inverter can control two BLDC motors at one time.</p>
           <div class="table-wrap">
             <table>
@@ -572,9 +702,9 @@ def products(lang: str) -> str:
           </ul>
         </article>
 
-        <article class="product-block">
-          <h2>Low-voltage low-power sensorless PMSM</h2>
-          <p>Used for sensorless PMSM motor control.</p>
+        <article class="product-block" id="pmsm">
+          <h2>Low-voltage PMSM</h2>
+          <p>Low-voltage low-power sensorless PMSM control, and low-voltage mid-power sensored PMSM control.</p>
           <div class="table-wrap">
             <table>
               <thead>
@@ -586,23 +716,6 @@ def products(lang: str) -> str:
                   <td data-label="Usage">Low-voltage low-power sensorless PMSM control.</td>
                   <td data-label="Parameters">Rated voltage: 12V (9–16V)<br>Maximum current: 10A<br>Temperature: -40 ~ 85℃<br>Communication: PWM, Modbus (RS485, CAN)<br>Diagnostics: over current, over voltage, etc.<br>Additional: calibration, OTA</td>
                 </tr>
-              </tbody>
-            </table>
-          </div>
-          <ul class="legend">
-            <li>Model code: s = 0 sensorless; c = 1 PWM, 3 CAN.</li>
-          </ul>
-        </article>
-
-        <article class="product-block">
-          <h2>Low-voltage mid-power sensored PMSM</h2>
-          <p>Used for PMSM motor control with sensors, including field-weakening capability.</p>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr><th>Model</th><th>Usage</th><th>Parameters</th></tr>
-              </thead>
-              <tbody>
                 <tr>
                   <td class="model" data-label="Model">Z33_12301Psc<br>Z33_24301Psc</td>
                   <td data-label="Usage">Low-voltage mid-power sensored PMSM; field weakening.</td>
@@ -612,12 +725,13 @@ def products(lang: str) -> str:
             </table>
           </div>
           <ul class="legend">
-            <li>Model code: s = 1 MR, 2 Hall; c = 1 PWM, 3 CAN.</li>
+            <li>Sensorless model code: s = 0 sensorless; c = 1 PWM, 3 CAN.</li>
+            <li>Sensored model code: s = 1 MR, 2 Hall; c = 1 PWM, 3 CAN.</li>
           </ul>
         </article>
 
-        <article class="product-block">
-          <h2>E-compressor / high-voltage high-power sensorless PMSM</h2>
+        <article class="product-block" id="compressor">
+          <h2>High-voltage compressor controller</h2>
           <p>High-voltage sensorless PMSM motor control, such as an e-compressor for an EV.</p>
           <div class="table-wrap">
             <table>
@@ -638,78 +752,15 @@ def products(lang: str) -> str:
           </ul>
         </article>
       </div>
-    </section>"""
-    return layout(lang, "products.html", title, desc, body)
-
-
-def software(lang: str) -> str:
-    if lang == "zh":
-        title = "软件服务｜致佑源 LOSTECH"
-        desc = "致佑源提供软件定制开发与 AUTOSAR 基础软件 / MCAL 开发，案例按应用描述。"
-        body = """    <section class="page-hero">
-      <div class="wrap">
-        <p class="eyebrow">软件服务</p>
-        <h1>定制开发与 AUTOSAR 基础软件</h1>
-        <p>软件服务包括软件定制开发与 AUTOSAR 基础软件开发。以下案例按应用描述。</p>
-      </div>
     </section>
-    <section class="section">
+    <section class="section section-alt" id="software">
       <div class="wrap">
         <div class="section-head">
-          <h2>软件定制开发</h2>
-          <p>围绕汽车电子控制器，提供诊断与 Bootloader 等模块开发。</p>
+          <p class="eyebrow">Software services</p>
+          <h2>Custom development and AUTOSAR basic software</h2>
+          <p>Software services include custom software development and AUTOSAR basic software development. Cases below are described by application.</p>
         </div>
-        <ol class="case-list">
-          <li>
-            <h3>组合开关模块</h3>
-            <p>开发 UDS 诊断与 Bootloader 模块，应用于组合开关模块。</p>
-          </li>
-          <li>
-            <h3>空调压缩机控制器</h3>
-            <p>开发 UDS 诊断与 Bootloader 模块，应用于空调压缩机。</p>
-          </li>
-          <li>
-            <h3>空调压缩机控制器</h3>
-            <p>开发 UDS 诊断与 Bootloader 模块，应用于另一空调压缩机项目。</p>
-          </li>
-        </ol>
-      </div>
-    </section>
-    <section class="section section-alt">
-      <div class="wrap">
-        <div class="section-head">
-          <h2>AUTOSAR 基础软件 / MCAL</h2>
-          <p>芯片基础软件开发，按控制器应用描述。</p>
-        </div>
-        <ol class="case-list">
-          <li>
-            <h3>压缩机控制器 MCAL</h3>
-            <p>开发 S32K146 芯片的 MCAL 软件包，应用于压缩机控制器。</p>
-          </li>
-          <li>
-            <h3>空调控制器 MCAL</h3>
-            <p>开发芯旺微 KF32A140 芯片的 MCAL 软件包，应用于空调黑盒子控制器。</p>
-          </li>
-        </ol>
-      </div>
-    </section>"""
-        return layout(lang, "software.html", title, desc, body)
-
-    title = "Software | LOSTECH"
-    desc = "LOSTECH provides custom software development and AUTOSAR basic software / MCAL development. Cases are described by application."
-    body = """    <section class="page-hero">
-      <div class="wrap">
-        <p class="eyebrow">Software services</p>
-        <h1>Custom development and AUTOSAR basic software</h1>
-        <p>Software services include custom software development and AUTOSAR basic software development. Cases below are described by application.</p>
-      </div>
-    </section>
-    <section class="section">
-      <div class="wrap">
-        <div class="section-head">
-          <h2>Custom software development</h2>
-          <p>Diagnostics and bootloader modules for automotive controllers.</p>
-        </div>
+        <h3>Custom software development</h3>
         <ol class="case-list">
           <li>
             <h3>Multifunction switch module</h3>
@@ -724,14 +775,7 @@ def software(lang: str) -> str:
             <p>Developed UDS diagnostics and a bootloader for another automotive A/C compressor project.</p>
           </li>
         </ol>
-      </div>
-    </section>
-    <section class="section section-alt">
-      <div class="wrap">
-        <div class="section-head">
-          <h2>AUTOSAR basic software / MCAL</h2>
-          <p>MCU basic software packages, described by controller application.</p>
-        </div>
+        <h3 class="software-subhead">AUTOSAR basic software / MCAL</h3>
         <ol class="case-list">
           <li>
             <h3>Compressor controller MCAL</h3>
@@ -744,37 +788,127 @@ def software(lang: str) -> str:
         </ol>
       </div>
     </section>"""
-    return layout(lang, "software.html", title, desc, body)
+    return layout(lang, "products.html", title, desc, body)
+
+
+def culture(lang: str) -> str:
+    if lang == "zh":
+        title = "企业文化｜致佑源 LOSTECH"
+        desc = "致佑源企业文化草稿。使命、愿景与核心价值观待公司提供正式表述。"
+        body = """    <section class="page-hero">
+      <div class="wrap">
+        <p class="eyebrow">企业文化</p>
+        <h1>使命、愿景与核心价值观</h1>
+        <p>公司尚未提供企业文化正式表述。本页为内部审阅草稿，占位文字不作为官方口径。</p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="wrap">
+        <div class="draft-note">
+          <strong>草稿说明：</strong>以下三栏均为占位，待公司提供正式文案后替换。请勿将「待公司提供」视为已确认的使命、愿景或价值观。
+        </div>
+        <div class="culture-stack">
+          <article class="placeholder-card">
+            <p class="placeholder-label">待公司提供</p>
+            <h2>使命</h2>
+            <p>待公司提供使命表述。</p>
+          </article>
+          <article class="placeholder-card">
+            <p class="placeholder-label">待公司提供</p>
+            <h2>愿景</h2>
+            <p>待公司提供愿景表述。</p>
+          </article>
+          <article class="placeholder-card">
+            <p class="placeholder-label">待公司提供</p>
+            <h2>核心价值观</h2>
+            <p>待公司提供核心价值观条目，以及每条的简要说明。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="section section-alt">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>仍需公司提供的内容</h2>
+          <p>市场负责人审阅本稿时，请补充以下材料。</p>
+        </div>
+        <ul class="need-list">
+          <li>使命：一句正式表述，以及可选的简短说明。</li>
+          <li>愿景：一句正式表述，以及可选的简短说明。</li>
+          <li>核心价值观：价值观名称列表，以及每条的简要说明。</li>
+          <li>如需配图、口号或对外禁用表述，请一并给出。</li>
+        </ul>
+      </div>
+    </section>"""
+        return layout(lang, "culture.html", title, desc, body)
+
+    title = "Culture | LOSTECH"
+    desc = "LOSTECH culture draft. Mission, vision and core values are waiting for official company wording."
+    body = """    <section class="page-hero">
+      <div class="wrap">
+        <p class="eyebrow">Culture</p>
+        <h1>Mission, vision and core values</h1>
+        <p>The company has not provided official culture wording. This page is an internal review draft. Placeholder text is not approved external copy.</p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="wrap">
+        <div class="draft-note">
+          <strong>Draft note:</strong> The three blocks below are placeholders. Replace them after the company provides official wording. Do not treat “To be provided” as confirmed mission, vision or values.
+        </div>
+        <div class="culture-stack">
+          <article class="placeholder-card">
+            <p class="placeholder-label">To be provided</p>
+            <h2>Mission</h2>
+            <p>Mission wording to be provided by the company.</p>
+          </article>
+          <article class="placeholder-card">
+            <p class="placeholder-label">To be provided</p>
+            <h2>Vision</h2>
+            <p>Vision wording to be provided by the company.</p>
+          </article>
+          <article class="placeholder-card">
+            <p class="placeholder-label">To be provided</p>
+            <h2>Core values</h2>
+            <p>Core value names and a short explanation for each are to be provided by the company.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="section section-alt">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Content still needed from the company</h2>
+          <p>Please supply the following for marketing review.</p>
+        </div>
+        <ul class="need-list">
+          <li>Mission: one official statement, plus an optional short explanation.</li>
+          <li>Vision: one official statement, plus an optional short explanation.</li>
+          <li>Core values: the value names, plus a short explanation for each.</li>
+          <li>Any approved images, slogans, or wording that must not be used externally.</li>
+        </ul>
+      </div>
+    </section>"""
+    return layout(lang, "culture.html", title, desc, body)
 
 
 def contact(lang: str) -> str:
     t = COPY[lang]
     if lang == "zh":
         title = "联系我们｜致佑源 LOSTECH"
-        desc = "通过地址与邮箱联系南京致佑源科技有限公司。"
+        desc = "通过地址、邮箱或电话联系南京致佑源科技有限公司。"
         body = f"""    <section class="page-hero">
       <div class="wrap">
         <p class="eyebrow">联系我们</p>
-        <h1>地址与邮箱</h1>
-        <p>欢迎通过公司地址或邮箱与我们联系。</p>
+        <h1>地址与联系方式</h1>
+        <p>欢迎通过公司地址、邮箱或电话与我们联系。</p>
       </div>
     </section>
     <section class="section">
       <div class="wrap contact-grid">
         <article class="contact-card">
           <h2>联系方式</h2>
-          <dl>
-            <dt>公司</dt>
-            <dd>南京致佑源科技有限公司</dd>
-            <dt>地址</dt>
-            <dd>{t["address"]}</dd>
-            <dt>邮箱</dt>
-            <dd><a href="mailto:{t["email"]}">{t["email"]}</a></dd>
-            <dt>联系人</dt>
-            <dd>{t["person"]}</dd>
-            <dt>电话</dt>
-            <dd><a href="tel:{t["phone"]}">{t["phone"]}</a></dd>
-          </dl>
+{contact_dl(lang)}
         </article>
         <article class="contact-card">
           <h2>业务沟通</h2>
@@ -786,30 +920,19 @@ def contact(lang: str) -> str:
         return layout(lang, "contact.html", title, desc, body)
 
     title = "Contact | LOSTECH"
-    desc = "Contact Nanjing LOSTECH Technology Co., Ltd. by address or email."
+    desc = "Contact Nanjing LOSTECH Technology Co., Ltd. by address, email or phone."
     body = f"""    <section class="page-hero">
       <div class="wrap">
         <p class="eyebrow">Contact</p>
-        <h1>Address and email</h1>
-        <p>Please reach us by company address or email.</p>
+        <h1>Address and contact details</h1>
+        <p>Please reach us by company address, email or phone.</p>
       </div>
     </section>
     <section class="section">
       <div class="wrap contact-grid">
         <article class="contact-card">
           <h2>Details</h2>
-          <dl>
-            <dt>Company</dt>
-            <dd>Nanjing LOSTECH Technology Co., Ltd.</dd>
-            <dt>Address</dt>
-            <dd>{t["address"]}</dd>
-            <dt>Email</dt>
-            <dd><a href="mailto:{t["email"]}">{t["email"]}</a></dd>
-            <dt>Contact</dt>
-            <dd>{t["person"]}</dd>
-            <dt>Phone</dt>
-            <dd><a href="tel:{t["phone"]}">{t["phone"]}</a></dd>
-          </dl>
+{contact_dl(lang)}
         </article>
         <article class="contact-card">
           <h2>Project enquiries</h2>
@@ -839,6 +962,30 @@ def not_found(lang: str) -> str:
       </div>
     </section>"""
     return layout(lang, "index.html", "Page not found | LOSTECH", "Page not found", body)
+
+
+def software_redirect(lang: str) -> str:
+    target = "products.html#software"
+    if lang == "zh":
+        title = "软件服务｜致佑源 LOSTECH"
+        text = "软件服务已并入产品页。"
+    else:
+        title = "Software | LOSTECH"
+        text = "Software services are now part of the products page."
+    return f"""<!DOCTYPE html>
+<html lang="{"zh-CN" if lang == "zh" else "en"}">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="refresh" content="0; url={target}">
+  <link rel="canonical" href="{target}">
+  <title>{title}</title>
+  <meta name="description" content="{text}">
+</head>
+<body>
+  <p><a href="{target}">{text}</a></p>
+</body>
+</html>
+"""
 
 
 def copy_assets() -> None:
@@ -875,17 +1022,15 @@ def main() -> None:
         "index.html": home,
         "about.html": about,
         "products.html": products,
-        "software.html": software,
+        "culture.html": culture,
         "contact.html": contact,
         "404.html": not_found,
+        "software.html": software_redirect,
     }
     for lang, folder in (("zh", SITE), ("en", SITE / "en")):
         for filename, builder in pages.items():
             write(folder / filename, builder(lang))
-    write(
-        SITE / "robots.txt",
-        "User-agent: *\nAllow: /\n",
-    )
+    write(SITE / "robots.txt", "User-agent: *\nAllow: /\n")
     print(f"Built static site in {SITE}")
 
 

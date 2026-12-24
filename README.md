@@ -39,12 +39,14 @@ python3 -m http.server 8080 --directory site
 | 中文 | English |
 | --- | --- |
 | `/index.html` 首页 | `/en/index.html` |
-| `/about.html` 公司介绍 | `/en/about.html` |
-| `/products.html` 产品 | `/en/products.html` |
-| `/software.html` 软件服务 | `/en/software.html` |
+| `/about.html` 关于我们 / 公司简介 | `/en/about.html` |
+| `/products.html` 产品（含软件服务） | `/en/products.html` |
+| `/culture.html` 企业文化 | `/en/culture.html` |
 | `/contact.html` 联系我们 | `/en/contact.html` |
 
-主语言为中文。页眉可切换中英文。
+主语言为中文。页眉可切换中英文。`/software.html` 与 `/en/software.html` 会跳转到产品页的软件服务区块。
+
+本稿为内部审阅草稿。企业文化页的使命、愿景、核心价值观目前为「待公司提供」占位，不是正式对外口径。
 
 ## 高压压缩机控制器电压口径
 
