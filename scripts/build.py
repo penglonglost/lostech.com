@@ -13,7 +13,10 @@ ASSET_SRC = ROOT / "assets"
 # Brochure wording. Keep in sync with site/js/config.js.
 HV_VOLTAGE = "350V, 800V"
 
-NAV = {
+# Set True and rebuild to restore 企业文化 / Culture on the published site.
+PUBLISH_CULTURE = False
+
+NAV_ALL = {
     "zh": [
         ("index.html", "首页"),
         ("about.html", "关于我们"),
@@ -29,6 +32,13 @@ NAV = {
         ("contact.html", "Contact"),
     ],
 }
+
+
+def nav_items(lang: str) -> list[tuple[str, str]]:
+    items = NAV_ALL[lang]
+    if PUBLISH_CULTURE:
+        return items
+    return [item for item in items if item[0] != "culture.html"]
 
 COPY = {
     "zh": {
@@ -88,7 +98,7 @@ def header(lang: str, current: str) -> str:
     t = COPY[lang]
     p = prefix(lang)
     nav_links = []
-    for href, label in NAV[lang]:
+    for href, label in nav_items(lang):
         nav_current = "products.html" if current == "software.html" else current
         current_attr = ' aria-current="page"' if href == nav_current else ""
         nav_links.append(f'<a href="{href}"{current_attr}>{label}</a>')
@@ -124,7 +134,7 @@ def header(lang: str, current: str) -> str:
 def footer(lang: str) -> str:
     t = COPY[lang]
     p = prefix(lang)
-    nav_links = "".join(f'<a href="{href}">{label}</a>' for href, label in NAV[lang])
+    nav_links = "".join(f'<a href="{href}">{label}</a>' for href, label in nav_items(lang))
     return f"""  <footer class="site-footer">
     <div class="wrap footer-grid">
       <div class="footer-brand">
@@ -297,34 +307,8 @@ def home(lang: str) -> str:
         </div>
       </div>
     </section>
-    <section class="section">
-      <div class="wrap">
-        <div class="section-head">
-          <p class="eyebrow">企业文化</p>
-          <h2>使命 · 愿景 · 核心价值观</h2>
-          <p>企业文化正式表述尚未由公司提供。以下为内部审阅占位，不作为对外口径。</p>
-        </div>
-        <div class="grid-3">
-          <article class="placeholder-card">
-            <p class="placeholder-label">待公司提供</p>
-            <h3>使命</h3>
-            <p>待公司提供使命表述。</p>
-          </article>
-          <article class="placeholder-card">
-            <p class="placeholder-label">待公司提供</p>
-            <h3>愿景</h3>
-            <p>待公司提供愿景表述。</p>
-          </article>
-          <article class="placeholder-card">
-            <p class="placeholder-label">待公司提供</p>
-            <h3>核心价值观</h3>
-            <p>待公司提供核心价值观及简要说明。</p>
-          </article>
-        </div>
-        <p class="section-more"><a href="culture.html">查看企业文化草稿</a></p>
-      </div>
-    </section>
-    <section class="section section-alt">
+{culture_teaser(lang)}
+    <section class="section{" section-alt" if PUBLISH_CULTURE else ""}">
       <div class="wrap contact-grid">
         <article class="contact-card">
           <p class="eyebrow">联系我们</p>
@@ -405,34 +389,8 @@ def home(lang: str) -> str:
         </div>
       </div>
     </section>
-    <section class="section">
-      <div class="wrap">
-        <div class="section-head">
-          <p class="eyebrow">Culture</p>
-          <h2>Mission · Vision · Core values</h2>
-          <p>Official culture wording has not been provided. The text below is an internal placeholder and is not approved external copy.</p>
-        </div>
-        <div class="grid-3">
-          <article class="placeholder-card">
-            <p class="placeholder-label">To be provided</p>
-            <h3>Mission</h3>
-            <p>Mission wording to be provided by the company.</p>
-          </article>
-          <article class="placeholder-card">
-            <p class="placeholder-label">To be provided</p>
-            <h3>Vision</h3>
-            <p>Vision wording to be provided by the company.</p>
-          </article>
-          <article class="placeholder-card">
-            <p class="placeholder-label">To be provided</p>
-            <h3>Core values</h3>
-            <p>Core values and short explanations to be provided by the company.</p>
-          </article>
-        </div>
-        <p class="section-more"><a href="culture.html">View the culture draft</a></p>
-      </div>
-    </section>
-    <section class="section section-alt">
+{culture_teaser(lang)}
+    <section class="section{" section-alt" if PUBLISH_CULTURE else ""}">
       <div class="wrap contact-grid">
         <article class="contact-card">
           <p class="eyebrow">Contact</p>
@@ -806,6 +764,87 @@ def products(lang: str) -> str:
     return layout(lang, "products.html", title, desc, body)
 
 
+def culture_teaser(lang: str) -> str:
+    if not PUBLISH_CULTURE:
+        return ""
+    if lang == "zh":
+        return """    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">企业文化</p>
+          <h2>使命 · 愿景 · 核心价值观</h2>
+          <p>企业文化正式表述尚未由公司提供。以下为内部审阅占位，不作为对外口径。</p>
+        </div>
+        <div class="grid-3">
+          <article class="placeholder-card">
+            <p class="placeholder-label">待公司提供</p>
+            <h3>使命</h3>
+            <p>待公司提供使命表述。</p>
+          </article>
+          <article class="placeholder-card">
+            <p class="placeholder-label">待公司提供</p>
+            <h3>愿景</h3>
+            <p>待公司提供愿景表述。</p>
+          </article>
+          <article class="placeholder-card">
+            <p class="placeholder-label">待公司提供</p>
+            <h3>核心价值观</h3>
+            <p>待公司提供核心价值观及简要说明。</p>
+          </article>
+        </div>
+        <p class="section-more"><a href="culture.html">查看企业文化草稿</a></p>
+      </div>
+    </section>
+"""
+    return """    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Culture</p>
+          <h2>Mission · Vision · Core values</h2>
+          <p>Official culture wording has not been provided. The text below is an internal placeholder and is not approved external copy.</p>
+        </div>
+        <div class="grid-3">
+          <article class="placeholder-card">
+            <p class="placeholder-label">To be provided</p>
+            <h3>Mission</h3>
+            <p>Mission wording to be provided by the company.</p>
+          </article>
+          <article class="placeholder-card">
+            <p class="placeholder-label">To be provided</p>
+            <h3>Vision</h3>
+            <p>Vision wording to be provided by the company.</p>
+          </article>
+          <article class="placeholder-card">
+            <p class="placeholder-label">To be provided</p>
+            <h3>Core values</h3>
+            <p>Core values and short explanations to be provided by the company.</p>
+          </article>
+        </div>
+        <p class="section-more"><a href="culture.html">View the culture draft</a></p>
+      </div>
+    </section>
+"""
+
+
+def culture_redirect(lang: str) -> str:
+    target = "index.html"
+    title = "致佑源 LOSTECH" if lang == "zh" else "LOSTECH"
+    return f"""<!DOCTYPE html>
+<html lang="{"zh-CN" if lang == "zh" else "en"}">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="refresh" content="0; url={target}">
+  <link rel="canonical" href="{target}">
+  <title>{title}</title>
+  <meta name="robots" content="noindex">
+</head>
+<body>
+  <p><a href="{target}">{"返回首页" if lang == "zh" else "Back to home"}</a></p>
+</body>
+</html>
+"""
+
+
 def culture(lang: str) -> str:
     if lang == "zh":
         title = "企业文化｜致佑源 LOSTECH"
@@ -961,11 +1000,11 @@ def contact(lang: str) -> str:
 
 def not_found(lang: str) -> str:
     if lang == "zh":
-        body = """    <section class="page-hero not-found">
+        body = f"""    <section class="page-hero not-found">
       <div class="wrap">
         <p class="eyebrow">404</p>
         <h1>页面不存在</h1>
-        <p>请返回首页，或通过导航查看关于我们、产品、企业文化与联系方式。</p>
+        <p>请返回首页，或通过导航查看关于我们、产品{"、企业文化" if PUBLISH_CULTURE else ""}与联系方式。</p>
         <div class="btn-row">
           <a class="btn btn-primary" href="index.html">返回首页</a>
           <a class="btn btn-secondary" href="contact.html">联系我们</a>
@@ -973,11 +1012,11 @@ def not_found(lang: str) -> str:
       </div>
     </section>"""
         return layout(lang, "404.html", "页面不存在｜致佑源 LOSTECH", "请求的页面不存在。请返回致佑源 LOSTECH 首页或通过导航继续浏览。", body)
-    body = """    <section class="page-hero not-found">
+    body = f"""    <section class="page-hero not-found">
       <div class="wrap">
         <p class="eyebrow">404</p>
         <h1>Page not found</h1>
-        <p>Return to the home page, or use the navigation to view About, Products, Culture and Contact.</p>
+        <p>Return to the home page, or use the navigation to view About, Products{", Culture" if PUBLISH_CULTURE else ""} and Contact.</p>
         <div class="btn-row">
           <a class="btn btn-primary" href="index.html">Back to home</a>
           <a class="btn btn-secondary" href="contact.html">Contact</a>
@@ -1053,11 +1092,14 @@ def main() -> None:
         "index.html": home,
         "about.html": about,
         "products.html": products,
-        "culture.html": culture,
         "contact.html": contact,
         "404.html": not_found,
         "software.html": software_redirect,
     }
+    if PUBLISH_CULTURE:
+        pages["culture.html"] = culture
+    else:
+        pages["culture.html"] = culture_redirect
     for lang, folder in (("zh", SITE), ("en", SITE / "en")):
         for filename, builder in pages.items():
             write(folder / filename, builder(lang))

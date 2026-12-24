@@ -41,12 +41,19 @@ python3 -m http.server 8080 --directory site
 | `/index.html` 首页 | `/en/index.html` |
 | `/about.html` 关于我们 / 公司简介 | `/en/about.html` |
 | `/products.html` 产品（含软件服务） | `/en/products.html` |
-| `/culture.html` 企业文化 | `/en/culture.html` |
 | `/contact.html` 联系我们 | `/en/contact.html` |
 
 主语言为中文。页眉可切换中英文。`/software.html` 与 `/en/software.html` 会跳转到产品页的软件服务区块。
 
-本稿为内部审阅草稿。企业文化页的使命、愿景、核心价值观目前为「待公司提供」占位，不是正式对外口径。
+本稿为内部审阅草稿。
+
+## 企业文化（当前隐藏）
+
+企业文化页面源码仍保留在 `scripts/build.py` 的 `culture()` 与 `culture_teaser()` 中，当前不发布到 `site/`。直接打开 `/culture.html` 或 `/en/culture.html` 会跳转到对应语言首页。
+
+恢复发布只需一步：把 `scripts/build.py` 里的 `PUBLISH_CULTURE = False` 改为 `PUBLISH_CULTURE = True`，然后执行 `python3 scripts/build.py`。导航、首页入口和中英文文化页会一起恢复。
+
+企业文化页的使命、愿景、核心价值观目前为「待公司提供」占位，不是正式对外口径。
 
 待确认标记（内部审阅用）：
 - 高压压缩机控制器额定工作电压保持材料写法 `350V, 800V`，并标注「待确认」。
