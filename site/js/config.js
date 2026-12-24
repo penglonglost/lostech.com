@@ -1,6 +1,6 @@
 /* Site configuration.
-   High-voltage compressor controller rated voltage uses the company brochure
-   wording. Update the strings below if the published wording changes. */
+   High-voltage compressor controller rated operating voltage is confirmed. */
 window.LOSTECH_CONFIG = {
-  hvRatedVoltage: "350V, 800V"
+  hvRatedVoltageZh: "350V-900V",
+  hvRatedVoltageEn: "350V–900V"
 };

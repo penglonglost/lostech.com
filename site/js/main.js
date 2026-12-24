@@ -9,9 +9,11 @@
   }
 
   var cfg = window.LOSTECH_CONFIG || {};
-  if (cfg.hvRatedVoltage) {
+  var lang = (document.documentElement.lang || "").toLowerCase();
+  var voltage = lang.indexOf("zh") === 0 ? cfg.hvRatedVoltageZh : cfg.hvRatedVoltageEn;
+  if (voltage) {
     document.querySelectorAll("[data-hv-voltage]").forEach(function (el) {
-      el.textContent = cfg.hvRatedVoltage;
+      el.textContent = voltage;
     });
   }
 })();

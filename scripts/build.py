@@ -10,8 +10,9 @@ ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "site"
 ASSET_SRC = ROOT / "assets"
 
-# Brochure wording. Keep in sync with site/js/config.js.
-HV_VOLTAGE = "350V, 800V"
+# Confirmed high-voltage rated operating voltage. Keep in sync with site/js/config.js.
+HV_VOLTAGE_ZH = "350V-900V"
+HV_VOLTAGE_EN = "350V–900V"
 
 # Set True and rebuild to restore 企业文化 / Culture on the published site.
 PUBLISH_CULTURE = False
@@ -204,7 +205,8 @@ def pending_mark(lang: str) -> str:
 
 
 def hv_voltage(lang: str) -> str:
-    return f'<span data-hv-voltage>{HV_VOLTAGE}</span> {pending_mark(lang)}'
+    value = HV_VOLTAGE_ZH if lang == "zh" else HV_VOLTAGE_EN
+    return f'<span data-hv-voltage>{value}</span>'
 
 
 def contact_dl(lang: str) -> str:
@@ -542,7 +544,7 @@ def products(lang: str) -> str:
                 <tr>
                   <td class="model" data-label="型号">Z28_24402Bsc</td>
                   <td data-label="特点">低压大功率无感 BLDC；可同时驱动 2 个无感 BLDC 电机。</td>
-                  <td data-label="参数">额定工作电压：24V（18~26V）<br>最高工作电流：40A<br>工作温度：-40 ~ 85℃<br>控制接口：PWM、Modbus（RS485，CAN）<br>诊断功能：过流、过压等<br>其他功能：标定、在线更新 OTA</td>
+                  <td data-label="参数">额定工作电压：24V（18~26V）<br>工作温度：-40 ~ 85℃<br>控制接口：PWM、Modbus（RS485，CAN）<br>诊断功能：过流、过压等<br>其他功能：标定、在线更新 OTA</td>
                 </tr>
               </tbody>
             </table>
@@ -664,7 +666,7 @@ def products(lang: str) -> str:
                 <tr>
                   <td class="model" data-label="Model">Z28_24402Bsc</td>
                   <td data-label="Usage">Low-voltage high-power sensorless BLDC; can drive two sensorless BLDC motors.</td>
-                  <td data-label="Parameters">Rated voltage: 24V (18–26V)<br>Maximum current: 40A<br>Temperature: -40 ~ 85℃<br>Communication: PWM, Modbus (RS485, CAN)<br>Diagnostics: over current, over voltage, etc.<br>Additional: calibration, OTA</td>
+                  <td data-label="Parameters">Rated voltage: 24V (18–26V)<br>Temperature: -40 ~ 85℃<br>Communication: PWM, Modbus (RS485, CAN)<br>Diagnostics: over current, over voltage, etc.<br>Additional: calibration, OTA</td>
                 </tr>
               </tbody>
             </table>
